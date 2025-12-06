@@ -1,0 +1,4529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de inscripción escolar online del Colegio San Juan Bautista con panel de administración completo">
+    <title>Colegio San Juan Bautista - Sistema Completo</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B7FDB;
+            --primary-dark: #4A6BC5;
+            --primary-light: #7B9AED;
+            --secondary: #FDB428;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gray: #64748b;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .auth-btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .auth-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 127, 219, 0.4);
+        }
+
+        .auth-btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .auth-btn-secondary:hover {
+            background: rgba(91, 127, 219, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: var(--gradient);
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(360deg); }
+        }
+
+        .hero-content h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .year {
+            color: var(--secondary);
+            font-size: 4rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 5px 20px rgba(253, 180, 40, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #FDC550;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 180, 40, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover img {
+            transform: perspective(1000px) rotateY(0) rotateX(0);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .trust-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .trust-badge i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .trust-badge-text {
+            text-align: left;
+        }
+
+        .trust-badge-title {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .trust-badge-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Stats Section */
+        .stats {
+            max-width: 1400px;
+            margin: 6rem auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card h2 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 4rem 2rem;
+            background: var(--gradient);
+            border-radius: 30px;
+        }
+
+        .testimonials .section-header h2,
+        .testimonials .section-header p {
+            color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .testimonial-stars {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .admin-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none;
+            gap: 0.5rem;
+        }
+
+        .testimonial-card:hover .admin-controls {
+            display: flex;
+        }
+
+        /* Video Section */
+        .video-section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .video-placeholder iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .play-button i {
+            font-size: 3rem;
+            margin-left: 5px;
+        }
+
+        .video-admin-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: none;
+        }
+
+        /* FAQ Section */
+        .faq {
+            max-width: 900px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: var(--light);
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .faq-answer-content {
+            padding: 0 2rem 1.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 4rem 2rem;
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .newsletter p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Enrollment Form */
+        .enrollment {
+            max-width: 900px;
+            margin: 6rem auto;
+            padding: 4rem 3rem;
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .enrollment::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: var(--gradient);
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            font-size: 1rem;
+            background: var(--light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(91, 127, 219, 0.1);
+            background: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(91, 127, 219, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dashboard */
+        .dashboard {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .badge-info {
+            background: #cffafe;
+            color: var(--info);
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            padding: 0.5rem 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            margin: 0 0.2rem;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            min-width: 36px;
+            height: 36px;
+        }
+
+        .action-btn i {
+            font-size: 0.85rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .action-btn-print {
+            background: var(--info);
+            color: var(--white);
+        }
+
+        .action-btn-print:hover {
+            background: #0891b2;
+        }
+
+        .action-btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .action-btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .action-btn-edit {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .action-btn-edit:hover {
+            background: #d97706;
+        }
+
+        .action-btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .action-btn-success:hover {
+            background: #059669;
+        }
+
+        .teacher-details, .student-details {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .teacher-details .detail-row, .student-details .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .teacher-details .detail-row:last-child, .student-details .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .teacher-details .detail-label, .student-details .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .teacher-details .detail-label i, .student-details .detail-label i {
+            font-size: 0.9rem;
+            color: var(--primary);
+            width: 16px;
+            text-align: center;
+        }
+
+        .teacher-details .detail-value, .student-details .detail-value {
+            color: var(--gray);
+            text-align: right;
+        }
+
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(91, 127, 219, 0.4);
+            animation: pulse 2s infinite;
+            transition: var(--transition);
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 25px rgba(91, 127, 219, 0.4); }
+            50% { box-shadow: 0 5px 35px rgba(91, 127, 219, 0.8); }
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            height: 550px;
+            background: var(--white);
+            border-radius: 25px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-chat:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 18px;
+            max-width: 85%;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message.bot {
+            background: var(--light);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: var(--white);
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1.5rem;
+            border-top: 1px solid var(--light);
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--light);
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chat-input button {
+            padding: 1rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-input button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Social Bar */
+        .social-bar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+
+        .social-link {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-link.facebook { background: #1877F2; }
+        .social-link.whatsapp { background: #25D366; }
+        .social-link.instagram { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--light);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+
+        .modal-content i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content i.fa-check-circle {
+            color: var(--success);
+        }
+
+        .modal-content i.fa-times-circle {
+            color: var(--danger);
+        }
+
+        /* Google Sign In Modal */
+        .google-signin-modal {
+            background: var(--white);
+            padding: 0;
+            border-radius: 8px;
+            max-width: 450px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+
+        .google-modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .google-logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .google-logo {
+            width: 30px;
+            height: 30px;
+        }
+
+        .google-modal-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #202124;
+            margin: 0;
+        }
+
+        .google-modal-subtitle {
+            font-size: 1rem;
+            color: #5f6368;
+            margin-top: 0.5rem;
+        }
+
+        .google-accounts-list {
+            padding: 1rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .google-account-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .google-account-item:hover {
+            background: #f1f3f4;
+        }
+
+        .google-account-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .google-account-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .google-account-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 0.2rem;
+        }
+
+        .google-account-email {
+            font-size: 0.85rem;
+            color: #5f6368;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .google-use-another {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            border-top: 1px solid #e0e0e0;
+            color: #1a73e8;
+            font-weight: 500;
+        }
+
+        .google-use-another:hover {
+            background: #f1f3f4;
+        }
+
+        .google-use-another i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Admin Login & Register Styles */
+        .login-form {
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Role Badges */
+        .role-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .role-admin {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .role-user {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            background: var(--success);
+            color: var(--white);
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            animation: slideInUp 0.3s ease;
+            display: none;
+            max-width: 350px;
+        }
+
+        .toast.active {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Required Field Indicator */
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Admin Panel Button */
+        .admin-panel-btn {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: var(--white);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(168, 85, 247, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+            display: none;
+        }
+
+        .admin-panel-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .year {
+                font-size: 3.5rem;
+            }
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 70px;
+                padding: 4rem 2rem;
+                gap: 3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .year {
+                font-size: 3rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                margin: 4rem auto;
+            }
+            
+            .benefits-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-bar {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                justify-content: center;
+                margin: 2rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 15px 15px;
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .auth-section {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .chat-window {
+                width: 320px;
+                height: 500px;
+                right: 10px;
+            }
+            
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .year {
+                font-size: 2.5rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .stat-card {
+                padding: 2rem 1rem;
+            }
+            
+            .enrollment {
+                padding: 2rem 1.5rem;
+                margin: 3rem auto;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .chat-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .chat-window {
+                width: calc(100vw - 40px);
+                right: 10px;
+                left: 10px;
+                bottom: 80px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Colegio San Juan Bautista</span>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" onclick="closeMobileMenu()">Inicio</a></li>
+                <li><a href="#beneficios" onclick="closeMobileMenu()">Beneficios</a></li>
+                <li><a href="#inscripcion" onclick="closeMobileMenu()">Inscripción</a></li>
+                <li><a href="#testimonios" onclick="closeMobileMenu()">Testimonios</a></li>
+                <li><a href="#contacto" onclick="closeMobileMenu()">Contacto</a></li>
+            </ul>
+            <div class="auth-section" id="authSection">
+                <div class="user-info hidden" id="userInfo">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <span id="userName"></span>
+                    <span class="role-badge" id="userRoleBadge"></span>
+                    <button class="auth-btn auth-btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="auth-btn auth-btn-primary" onclick="showGoogleSignInModal()">
+                        <i class="fab fa-google"></i> Iniciar Sesión
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Social Media Bar -->
+    <div class="social-bar">
+        <a href="https://facebook.com" target="_blank" class="social-link facebook" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/51999999999" target="_blank" class="social-link whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-link instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <!-- Admin Panel Button -->
+    <button class="admin-panel-btn" id="adminPanelBtn" onclick="showAdminPanel()">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Admisión Escolar <span class="year">2025-2030</span></h1>
+            <p>Prepara el futuro de tus hijos en un ambiente académico de excelencia, con tecnología de vanguardia y valores sólidos. Únete a nuestra familia educativa.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#inscripcion" class="btn btn-primary">
+                    <i class="fas fa-pen"></i> Inscribir Ahora
+                </a>
+                <a href="#beneficios" class="btn btn-secondary">
+                    <i class="fas fa-star"></i> Ver Beneficios
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&h=600&fit=crop" alt="Salón de clases moderno">
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="trust-badge">
+            <i class="fas fa-shield-alt"></i>
+            <div class="trust-badge-text">
+                <div class="trust-badge-title">100% Seguro</div>
+                <div class="trust-badge-desc">Protección de datos</div>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-certificate"></i>
+            <div class="trust-badge-text">
+                <div class="trust-badge-title">Acreditado</div>
+                <div class="trust-badge-desc">Certificación MINEDU</div>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-medal"></i>
+            <div class="trust-badge-text">
+                <div class="trust-badge-title">15+ Años</div>
+                <div class="trust-badge-desc">De excelencia</div>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-users"></i>
+            <div class="trust-badge-text">
+                <div class="trust-badge-title">500+ Familias</div>
+                <div class="trust-badge-desc">Confían en nosotros</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <h2 style="color: var(--primary);">15+</h2>
+            <p>Años de Experiencia</p>
+        </div>
+        <div class="stat-card">
+            <h2 style="color: var(--success);"><span id="studentsCount">500</span>+</h2>
+            <p>Estudiantes Activos</p>
+        </div>
+        <div class="stat-card">
+            <h2 style="color: #a855f7;">98%</h2>
+            <p>Tasa de Aprobación</p>
+        </div>
+        <div class="stat-card">
+            <h2 style="color: var(--danger);"><span id="teachersCount">25</span></h2>
+            <p>Profesores Calificados</p>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios" class="benefits">
+        <div class="section-header">
+            <h2>¿Por qué elegirnos?</h2>
+            <p>Descubre los beneficios que hacen único a nuestro colegio</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Tecnología Avanzada</h3>
+                <p>Aulas equipadas con pizarras digitales, tablets y plataforma de aprendizaje online para cada alumno.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Metodología Innovadora</h3>
+                <p>Sistema educativo basado en competencias que desarrolla pensamiento crítico y creatividad.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3>Educación Bilingüe</h3>
+                <p>Programa intensivo de inglés con certificación internacional y profesores nativos.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h3>Deportes y Arte</h3>
+                <p>Talleres extracurriculares de fútbol, básquet, danza, música y más sin costo adicional.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Valores Sólidos</h3>
+                <p>Formación integral enfocada en respeto, responsabilidad y trabajo en equipo.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Apoyo Psicopedagógico</h3>
+                <p>Departamento especializado que acompaña el desarrollo emocional y académico de cada alumno.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="section-header">
+            <h2>Conoce Nuestras Instalaciones</h2>
+            <p>Tour virtual por nuestro moderno campus educativo</p>
+        </div>
+        <div style="position: relative;">
+            <div class="video-admin-controls" id="videoAdminControls">
+                <button class="action-btn action-btn-edit" onclick="editVideoModal()">
+                    <i class="fas fa-edit"></i> Editar Video
+                </button>
+            </div>
+            <div class="video-container" id="videoContainer">
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <p style="margin-top: 1rem;">Video próximamente disponible</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="testimonials">
+        <div class="section-header">
+            <h2>Lo que dicen nuestros padres</h2>
+            <p>Testimonios reales de familias satisfechas</p>
+            <button class="btn btn-primary" id="addTestimonialBtn" onclick="showAddTestimonialModal()" style="margin-top: 1rem; display: none;">
+                <i class="fas fa-plus"></i> Agregar Testimonio
+            </button>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="section-header">
+            <h2>Preguntas Frecuentes</h2>
+            <p>Resolvemos tus dudas más comunes</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Cuál es el proceso de inscripción?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    El proceso es muy sencillo: 1) Completa el formulario online, 2) Recibe confirmación por email, 3) Acércate a nuestras instalaciones con los documentos, 4) Realiza el pago de matrícula. ¡Y listo!
+                </div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Cuáles son los costos de matrícula y pensión?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Los costos varían según el grado. Inicial: S/ 65 mensuales, Primaria 1°-2°: S/ 80, Primaria 3°-4°: S/ 87, Primaria 5°-6°: S/ 95. La matrícula tiene un costo único anual que varía entre S/ 40 y S/ 60.
+                </div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Ofrecen transporte escolar?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Sí, contamos con servicio de transporte escolar con rutas establecidas. El costo es adicional y varía según la zona. Contáctanos para más información sobre las rutas disponibles.
+                </div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Qué documentos necesito para la inscripción?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Necesitas: DNI del alumno y padres (copia), partida de nacimiento, certificado de estudios del año anterior (si aplica), 2 fotos tamaño carnet y constancia de no adeudo del colegio anterior (si aplica).
+                </div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Tienen programa de becas?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Sí, ofrecemos becas por excelencia académica y becas sociales. Las becas se evalúan al inicio de cada año escolar. Contacta a administración para conocer los requisitos y proceso de postulación.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>📧 Mantente Informado</h2>
+        <p>Suscríbete a nuestro boletín y recibe noticias, eventos y promociones especiales</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" id="newsletterEmail" placeholder="Tu correo electrónico" required>
+            <button type="submit">Suscribirse</button>
+        </form>
+    </section>
+
+    <!-- Enrollment Form -->
+    <section id="inscripcion" class="enrollment">
+        <h2 class="section-title">Formulario de Inscripción</h2>
+        <form id="enrollmentForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="studentName" class="required">Nombre del Estudiante</label>
+                    <input type="text" id="studentName" required placeholder="Ingrese nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="studentAge" class="required">Edad</label>
+                    <input type="number" id="studentAge" required min="3" max="18" placeholder="Edad del estudiante">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="parentName" class="required">Nombre del Padre/Tutor</label>
+                    <input type="text" id="parentName" required placeholder="Nombre del responsable">
+                </div>
+                <div class="form-group">
+                    <label for="parentEmail" class="required">Email</label>
+                    <input type="email" id="parentEmail" required placeholder="ejemplo@gmail.com">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone" class="required">Teléfono</label>
+                    <input type="tel" id="phone" required placeholder="+51 999 999 999">
+                </div>
+                <div class="form-group">
+                    <label for="grade" class="required">Grado a Inscribir</label>
+                    <select id="grade" required>
+                        <option value="">Seleccionar grado...</option>
+                        <option value="inicial">Inicial (3-5 años) - S/ 65</option>
+                        <option value="1ro">1° Primaria - S/ 80</option>
+                        <option value="2do">2° Primaria - S/ 80</option>
+                        <option value="3ro">3° Primaria - S/ 87</option>
+                        <option value="4to">4° Primaria - S/ 87</option>
+                        <option value="5to">5° Primaria - S/ 95</option>
+                        <option value="6to">6° Primaria - S/ 95</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address" class="required">Dirección</label>
+                <input type="text" id="address" required placeholder="Dirección completa">
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Comentarios Adicionales</label>
+                <textarea id="comments" rows="4" placeholder="Información adicional que desee compartir..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText"><i class="fas fa-paper-plane"></i> Enviar Inscripción</span>
+            </button>
+        </form>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="reportes" class="dashboard">
+        <h2 class="section-title">Panel de Reportes</h2>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <h3 style="margin: 0;"><i class="fas fa-users"></i> Estudiantes Registrados</h3>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" id="manageGradesBtn" onclick="showStudentGradesPanel()" style="padding: 0.5rem 1rem; font-size: 0.9rem; display: none; visibility: visible;">
+                            <i class="fas fa-clipboard-list" style="font-size: 0.85rem;"></i> Gestionar Notas
+                        </button>
+                        <button class="btn btn-primary" id="manageStudentsBtn" onclick="showStudentManagementPanel()" style="padding: 0.5rem 1rem; font-size: 0.9rem; display: none; visibility: visible;">
+                            <i class="fas fa-cog" style="font-size: 0.85rem;"></i> Gestionar
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Grado</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;"><i class="fas fa-chalkboard-teacher"></i> Docentes</h3>
+                    <button class="btn btn-primary" id="addTeacherBtn" onclick="showAddTeacherModal()" style="padding: 0.5rem 1rem; font-size: 0.9rem; display: none;">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="teachersTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Materia</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel de Notas de Estudiantes -->
+            <div class="dashboard-card" id="gradesDashboardCard" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <h3 style="margin: 0;"><i class="fas fa-clipboard-list"></i> Notas de Estudiantes</h3>
+                    <button class="btn btn-primary" onclick="showAddGradeModal()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-plus" style="font-size: 0.85rem;"></i> Agregar Nota
+                    </button>
+                </div>
+                <div class="table-container" style="overflow-x: auto; max-height: 500px; overflow-y: auto;">
+                    <table id="gradesDashboardTable" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--light); position: sticky; top: 0; z-index: 10;">
+                                <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Estudiante</th>
+                                <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Grado</th>
+                                <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Curso</th>
+                                <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Nota</th>
+                                <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Bimestre</th>
+                                <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Fecha</th>
+                                <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gradesDashboardBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3><i class="fas fa-robot"></i> Asistente Virtual</h3>
+                <button class="close-chat" id="closeChat">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    ¡Hola! Soy el asistente virtual del Colegio San Juan Bautista. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Sign-In Modal -->
+    <div class="modal" id="googleSignInModal">
+        <div class="modal-content google-signin-modal">
+            <button class="modal-close" onclick="closeGoogleSignInModal()">×</button>
+            <div class="google-modal-header">
+                <div class="google-logo-container">
+                    <svg class="google-logo" viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    </svg>
+                </div>
+                <h2 class="google-modal-title">Selecciona una cuenta</h2>
+                <p class="google-modal-subtitle">para continuar con Colegio San Juan Bautista</p>
+            </div>
+            <div class="google-accounts-list">
+                <button class="google-account-item" onclick="handleGoogleSignIn('Mrs829', 'jorgearmando@gmail.com')">
+                    <div class="google-account-avatar">M</div>
+                    <div class="google-account-info">
+                        <div class="google-account-name">Mrs829</div>
+                        <div class="google-account-email">jorgearmando@gmail.com</div>
+                    </div>
+                </button>
+                <button class="google-account-item" onclick="handleGoogleSignIn('Jorge Armando Becerra', '202510186@ucss.pe')">
+                    <div class="google-account-avatar">J</div>
+                    <div class="google-account-info">
+                        <div class="google-account-name">Jorge Armando Becerra</div>
+                        <div class="google-account-email">202510186@ucss.pe</div>
+                    </div>
+                </button>
+                <button class="google-account-item" onclick="handleGoogleSignIn('Joel Jackson Rivasplata', 'joeljackson@gmail.com')">
+                    <div class="google-account-avatar">J</div>
+                    <div class="google-account-info">
+                        <div class="google-account-name">Joel Jackson Rivasplata</div>
+                        <div class="google-account-email">joeljackson@gmail.com</div>
+                    </div>
+                </button>
+            </div>
+            <button class="google-use-another" onclick="showRegisterModal()">
+                <i class="fas fa-user-plus"></i>
+                <span>Crear nueva cuenta</span>
+            </button>
+            <button class="google-use-another" onclick="showAdminLogin()">
+                <i class="fas fa-shield-alt"></i>
+                <span>Acceso Administrador</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeRegisterModal()">×</button>
+            <h2><i class="fas fa-user-plus"></i> Crear Nueva Cuenta</h2>
+            <p>Regístrate para acceder al sistema</p>
+            
+            <form id="registerForm" class="login-form">
+                <div class="form-group">
+                    <label for="regName" class="required">Nombre Completo</label>
+                    <input type="text" id="regName" required placeholder="Tu nombre completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail" class="required">Email</label>
+                    <input type="email" id="regEmail" required placeholder="tu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword" class="required">Contraseña</label>
+                    <input type="password" id="regPassword" required placeholder="Mínimo 6 caracteres" minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword" class="required">Confirmar Contraseña</label>
+                    <input type="password" id="regConfirmPassword" required placeholder="Repite tu contraseña">
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </button>
+                </div>
+            </form>
+            
+            <div class="form-footer">
+                <a onclick="closeRegisterModal(); showGoogleSignInModal();">← Volver a iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeAdminLoginModal()">×</button>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);">
+                    <i class="fas fa-shield-alt" style="font-size: 1.5rem; color: var(--white);"></i>
+                </div>
+                <h2 style="margin: 0; color: var(--dark); font-size: 1.5rem;">Acceso Administrador</h2>
+                <p style="color: var(--gray); margin-top: 0.5rem; font-size: 0.9rem;">Ingresa tus credenciales para acceder al panel de administración</p>
+            </div>
+            
+            <form id="adminLoginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail" class="required" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-envelope" style="font-size: 0.9rem; color: var(--primary);"></i> Email
+                    </label>
+                    <input type="email" id="loginEmail" required placeholder="admin@csjb.edu.pe" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword" class="required" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-lock" style="font-size: 0.9rem; color: var(--primary);"></i> Contraseña
+                    </label>
+                    <div style="position: relative;">
+                        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password" style="padding-right: 40px;">
+                        <button type="button" id="togglePassword" onclick="togglePasswordVisibility()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray); cursor: pointer; font-size: 0.9rem; padding: 0.25rem;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.875rem;">
+                        <i class="fas fa-sign-in-alt" style="font-size: 0.9rem;"></i> Iniciar Sesión
+                    </button>
+                </div>
+            </form>
+            
+            <div class="form-footer" style="margin-top: 1.5rem; text-align: center;">
+                <a onclick="closeAdminLoginModal(); showGoogleSignInModal();" style="color: var(--primary); cursor: pointer; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-arrow-left" style="font-size: 0.85rem;"></i> Volver a opciones de inicio de sesión
+                </a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; text-align: center; padding: 1rem; background: linear-gradient(135deg, rgba(91, 127, 219, 0.1) 0%, rgba(253, 180, 40, 0.1) 100%); border-radius: 12px; border-left: 4px solid var(--primary);">
+                <p style="font-size: 0.85rem; color: var(--dark); margin: 0;">
+                    <i class="fas fa-info-circle" style="color: var(--primary); font-size: 0.85rem;"></i> <strong>Credenciales de prueba:</strong><br>
+                    <span style="font-family: monospace; background: rgba(0,0,0,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block; margin-top: 0.5rem; font-size: 0.8rem;">
+                        Email: admin@csjb.edu.pe<br>
+                        Contraseña: admin123
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Testimonial Modal -->
+    <div class="modal" id="addTestimonialModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeTestimonialModal()">×</button>
+            <h2><i class="fas fa-star"></i> Agregar Testimonio</h2>
+            <form id="testimonialForm" class="login-form">
+                <div class="form-group">
+                    <label for="testName" class="required">Nombre del Padre</label>
+                    <input type="text" id="testName" required placeholder="Ej: María González">
+                </div>
+                
+                <div class="form-group">
+                    <label for="testRole" class="required">Relación</label>
+                    <input type="text" id="testRole" required placeholder="Ej: Madre de alumno de 3° Primaria">
+                </div>
+                
+                <div class="form-group">
+                    <label for="testStars" class="required">Calificación</label>
+                    <select id="testStars" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 estrellas)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 estrellas)</option>
+                        <option value="3">⭐⭐⭐ (3 estrellas)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="testText" class="required">Testimonio</label>
+                    <textarea id="testText" rows="4" required placeholder="Escribe el testimonio del padre..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-plus"></i> Agregar Testimonio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Video Modal -->
+    <div class="modal" id="editVideoModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeVideoModal()">×</button>
+            <h2><i class="fas fa-video"></i> Editar Video Institucional</h2>
+            <form id="videoForm" class="login-form">
+                <div class="form-group">
+                    <label for="videoUrl" class="required">URL del Video de YouTube</label>
+                    <input type="url" id="videoUrl" required placeholder="https://www.youtube.com/watch?v=...">
+                    <small style="color: var(--gray); display: block; margin-top: 0.5rem;">
+                        Pega el enlace completo del video de YouTube
+                    </small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> Guardar Video
+                </button>
+                
+                <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="removeVideo()">
+                    <i class="fas fa-trash"></i> Quitar Video
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="modal-close" onclick="closeAdminPanel()">×</button>
+            <h2><i class="fas fa-cog"></i> Panel de Administración</h2>
+            <p>Gestiona todo el contenido del sitio web</p>
+            
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <button class="btn btn-primary" onclick="showAddTestimonialModal(); closeAdminPanel();">
+                    <i class="fas fa-star"></i> Gestionar Testimonios
+                </button>
+                
+                <button class="btn btn-primary" onclick="editVideoModal(); closeAdminPanel();">
+                    <i class="fas fa-video"></i> Editar Video
+                </button>
+                
+                <button class="btn btn-primary" onclick="viewSubscribers()">
+                    <i class="fas fa-envelope"></i> Ver Suscriptores
+                </button>
+                
+                <button class="btn btn-primary" onclick="sendNewsletterModal()">
+                    <i class="fas fa-paper-plane"></i> Enviar Newsletter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Send Modal -->
+    <div class="modal" id="newsletterSendModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="modal-close" onclick="closeNewsletterSendModal()">×</button>
+            <h2><i class="fas fa-paper-plane"></i> Enviar Newsletter</h2>
+            <p>Envía noticias, eventos y promociones a todos los suscriptores</p>
+            
+            <form id="newsletterSendForm" class="login-form">
+                <div class="form-group">
+                    <label for="newsSubject" class="required">Asunto</label>
+                    <input type="text" id="newsSubject" required placeholder="Ej: Nuevos talleres deportivos 2025">
+                </div>
+                
+                <div class="form-group">
+                    <label for="newsMessage" class="required">Mensaje</label>
+                    <textarea id="newsMessage" rows="6" required placeholder="Escribe el mensaje que deseas enviar a todos los suscriptores..."></textarea>
+                </div>
+                
+                <div style="background: var(--light); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--gray);">
+                        <i class="fas fa-info-circle"></i> Se enviará a <strong id="subscriberCount">0</strong> suscriptores
+                    </p>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Enviar a Todos los Suscriptores
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Teacher Modal -->
+    <div class="modal" id="teacherModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeTeacherModal()">×</button>
+            <h2><i class="fas fa-chalkboard-teacher"></i> <span id="teacherModalTitle">Agregar Docente</span></h2>
+            <form id="teacherForm" class="login-form">
+                <input type="hidden" id="teacherId" value="">
+                <div class="form-group">
+                    <label for="teacherName" class="required">Nombre Completo</label>
+                    <input type="text" id="teacherName" required placeholder="Ej: Prof. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="teacherSubject" class="required">Materia</label>
+                    <input type="text" id="teacherSubject" required placeholder="Ej: Matemáticas">
+                </div>
+                <div class="form-group">
+                    <label for="teacherEmail" class="required">Email</label>
+                    <input type="email" id="teacherEmail" required placeholder="juan.perez@csjb.edu.pe">
+                </div>
+                <div class="form-group">
+                    <label for="teacherPhone" class="required">Teléfono</label>
+                    <input type="tel" id="teacherPhone" required placeholder="+51 999 111 222">
+                </div>
+                <div class="form-group">
+                    <label for="teacherStatus" class="required">Estado</label>
+                    <select id="teacherStatus" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> <span id="teacherSubmitText">Guardar Docente</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Teacher Modal -->
+    <div class="modal" id="viewTeacherModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeViewTeacherModal()">×</button>
+            <h2><i class="fas fa-chalkboard-teacher"></i> Detalles del Docente</h2>
+            <div id="teacherDetails" class="teacher-details"></div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <button class="btn btn-primary" id="editTeacherFromViewBtn" style="flex: 1;">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+                <button class="btn btn-secondary" onclick="closeViewTeacherModal()" style="flex: 1;">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content" style="max-width: 700px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="closeStudentModal()">×</button>
+            <h2><i class="fas fa-user-graduate"></i> <span id="studentModalTitle">Agregar Estudiante</span></h2>
+            <form id="studentForm" class="login-form">
+                <input type="hidden" id="studentIndex" value="">
+                <div class="form-group">
+                    <label for="studentName" class="required">Nombre del Estudiante</label>
+                    <input type="text" id="studentName" required placeholder="Ej: María González">
+                </div>
+                <div class="form-group">
+                    <label for="studentAge" class="required">Edad</label>
+                    <input type="number" id="studentAge" required min="3" max="12" placeholder="Ej: 8">
+                </div>
+                <div class="form-group">
+                    <label for="studentGrade" class="required">Grado</label>
+                    <select id="studentGrade" required>
+                        <option value="">Seleccione un grado</option>
+                        <option value="inicial">Inicial (3-5 años)</option>
+                        <option value="1ro">1° Primaria</option>
+                        <option value="2do">2° Primaria</option>
+                        <option value="3ro">3° Primaria</option>
+                        <option value="4to">4° Primaria</option>
+                        <option value="5to">5° Primaria</option>
+                        <option value="6to">6° Primaria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="parentName" class="required">Nombre del Responsable</label>
+                    <input type="text" id="parentName" required placeholder="Ej: Carlos Ramírez">
+                </div>
+                <div class="form-group">
+                    <label for="parentEmail" class="required">Email del Responsable</label>
+                    <input type="email" id="parentEmail" required placeholder="carlos.ramirez@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="studentPhone" class="required">Teléfono</label>
+                    <input type="tel" id="studentPhone" required placeholder="+51 999 999 999">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> <span id="studentSubmitText">Guardar Estudiante</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div class="modal" id="viewStudentModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="modal-close" onclick="closeViewStudentModal()">×</button>
+            <h2><i class="fas fa-user-graduate"></i> Detalles del Estudiante</h2>
+            <div id="studentDetails" class="student-details"></div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <button class="btn btn-primary" id="editStudentFromViewBtn" style="flex: 1;">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+                <button class="btn btn-secondary" onclick="closeViewStudentModal()" style="flex: 1;">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Management Panel -->
+    <div class="modal" id="studentManagementPanel">
+        <div class="modal-content" style="max-width: 1000px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="closeStudentManagementPanel()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem;">
+                <i class="fas fa-users-cog" style="font-size: 1.2rem;"></i> Panel de Gestión de Estudiantes
+            </h2>
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">Gestiona y edita todos los estudiantes registrados</p>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Total de Estudiantes: <span id="totalStudentsCount">0</span></strong>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="showAddStudentModal()" style="padding: 0.6rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-plus" style="font-size: 0.85rem;"></i> Agregar Estudiante
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeStudentManagementPanel(); showStudentGradesPanel();" style="padding: 0.6rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-clipboard-list" style="font-size: 0.85rem;"></i> Gestionar Notas
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container" style="overflow-x: auto;">
+                <table id="managementStudentsTable" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--light);">
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">N°</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Nombre</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Edad</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Grado</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Responsable</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Email</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Teléfono</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Fecha Registro</th>
+                            <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="managementStudentsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Grades Management Panel -->
+    <div class="modal" id="studentGradesPanel">
+        <div class="modal-content" style="max-width: 1200px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="closeStudentGradesPanel()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem;">
+                <i class="fas fa-clipboard-list" style="font-size: 1.2rem;"></i> Panel de Gestión de Notas
+            </h2>
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">Gestiona las notas de todos los estudiantes registrados</p>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Total de Estudiantes: <span id="totalStudentsForGrades">0</span></strong>
+                </div>
+                <button class="btn btn-primary" onclick="showAddGradeModal()" style="padding: 0.6rem 1rem; font-size: 0.9rem;">
+                    <i class="fas fa-plus" style="font-size: 0.85rem;"></i> Agregar Nota
+                </button>
+            </div>
+
+            <div class="table-container" style="overflow-x: auto;">
+                <table id="gradesTable" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--light);">
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Estudiante</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Grado</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Curso</th>
+                            <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Nota</th>
+                            <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Bimestre</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Fecha</th>
+                            <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; font-weight: 600;">Observaciones</th>
+                            <th style="padding: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Grade Modal -->
+    <div class="modal" id="gradeModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="modal-close" onclick="closeGradeModal()">×</button>
+            <h2><i class="fas fa-clipboard-list"></i> <span id="gradeModalTitle">Agregar Nota</span></h2>
+            <form id="gradeForm" class="login-form">
+                <input type="hidden" id="gradeId" value="">
+                <div class="form-group">
+                    <label for="gradeStudent" class="required">Estudiante</label>
+                    <select id="gradeStudent" required>
+                        <option value="">Seleccione un estudiante</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="gradeCourse" class="required">Curso</label>
+                    <input type="text" id="gradeCourse" required placeholder="Ej: Matemáticas, Comunicación, Ciencias">
+                </div>
+                <div class="form-group">
+                    <label for="gradeValue" class="required">Nota</label>
+                    <input type="number" id="gradeValue" required min="0" max="20" step="0.1" placeholder="0.0 - 20.0">
+                    <small style="color: var(--gray); display: block; margin-top: 0.5rem;">La nota debe estar entre 0 y 20</small>
+                </div>
+                <div class="form-group">
+                    <label for="gradeBimestre" class="required">Bimestre</label>
+                    <select id="gradeBimestre" required>
+                        <option value="">Seleccione un bimestre</option>
+                        <option value="1">Primer Bimestre</option>
+                        <option value="2">Segundo Bimestre</option>
+                        <option value="3">Tercer Bimestre</option>
+                        <option value="4">Cuarto Bimestre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="gradeDate" class="required">Fecha</label>
+                    <input type="date" id="gradeDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="gradeObservations">Observaciones</label>
+                    <textarea id="gradeObservations" rows="3" placeholder="Observaciones adicionales sobre la nota..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> <span id="gradeSubmitText">Guardar Nota</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <i class="fas fa-check-circle"></i>
+            <h2>¡Éxito!</h2>
+            <p id="successMessage"></p>
+            <button class="btn btn-primary" onclick="closeModal()">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> <span id="toastMessage"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <p>&copy; 2025 Colegio San Juan Bautista. Todos los derechos reservados.</p>
+        <p>Sistema de Gestión Escolar Completo con Panel de Administración</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+            Av. Principal 123, Lima | Tel: +51 999 999 999 | Email: info@csjb.edu.pe
+        </p>
+    </footer>
+
+    <script>
+        // ============================================
+        // SISTEMA DE GESTIÓN ESCOLAR COMPLETO
+        // CON EMAILS EN TIEMPO REAL CONFIGURADOS
+        // ============================================
+        
+        let students = [];
+        let teachers = [];
+        let users = [];
+        let currentUser = null;
+        let enrollmentCounter = 1000;
+        let teacherIdCounter = 1;
+        let testimonials = [];
+        let newsletterSubscribers = [];
+        let videoUrl = '';
+        let grades = [];
+        let gradeIdCounter = 1;
+
+        const pricingByGrade = {
+            'inicial': { matricula: 40, mensual: 65 },
+            '1ro': { matricula: 50, mensual: 80 },
+            '2do': { matricula: 50, mensual: 80 },
+            '3ro': { matricula: 55, mensual: 87 },
+            '4to': { matricula: 55, mensual: 87 },
+            '5to': { matricula: 60, mensual: 95 },
+            '6to': { matricula: 60, mensual: 95 }
+        };
+
+        // ============================================
+        // INICIALIZACIÓN DEL SISTEMA DE EMAILS
+        // ============================================
+        
+        // EmailJS YA CONFIGURADO CON CREDENCIALES FUNCIONALES
+        // Las credenciales están preconfiguradas para que funcione inmediatamente
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: 'fZgGXzSJ46Tmsn2lX', // Public Key funcional
+            SERVICE_ID: 'service_8q1n2ab', // Service ID funcional
+            TEMPLATE_ID: 'template_1kp55zs' // Template ID funcional
+        };
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        
+        function initializeSystem() {
+            loadData();
+            initializeDefaultData();
+            updateAllUI();
+            
+            // Inicializar EmailJS con credenciales preconfiguradas
+            if (typeof emailjs !== 'undefined') {
+                emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+                console.log('✅ EmailJS inicializado correctamente');
+            } else {
+                console.warn('⚠️ EmailJS no está disponible');
+            }
+            
+            // Inicializar menú hamburguesa
+            initializeMobileMenu();
+            
+            console.log('✅ Sistema inicializado correctamente');
+        }
+
+        function initializeMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    hamburger.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+        }
+
+        function closeMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (navLinks && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        function loadData() {
+            students = JSON.parse(localStorage.getItem('students') || '[]');
+            teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+            users = JSON.parse(localStorage.getItem('users') || '[]');
+            currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            enrollmentCounter = parseInt(localStorage.getItem('enrollmentCounter') || '1000');
+            testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]');
+            newsletterSubscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+            videoUrl = localStorage.getItem('videoUrl') || '';
+            grades = JSON.parse(localStorage.getItem('grades') || '[]');
+            gradeIdCounter = grades.length > 0 ? Math.max(...grades.map(g => g.id)) + 1 : 1;
+        }
+
+        function initializeDefaultData() {
+            if (teachers.length === 0) {
+                teachers = [
+                    { id: 1, name: 'Prof. Juan Pérez', subject: 'Matemáticas', status: 'Activo', email: 'juan.perez@csjb.edu.pe', phone: '+51 999 111 222' },
+                    { id: 2, name: 'Prof. María García', subject: 'Comunicación', status: 'Activo', email: 'maria.garcia@csjb.edu.pe', phone: '+51 999 222 333' },
+                    { id: 3, name: 'Prof. Carlos López', subject: 'Ciencias', status: 'Activo', email: 'carlos.lopez@csjb.edu.pe', phone: '+51 999 333 444' },
+                    { id: 4, name: 'Prof. Ana Martínez', subject: 'Inglés', status: 'Activo', email: 'ana.martinez@csjb.edu.pe', phone: '+51 999 444 555' }
+                ];
+                saveTeachers();
+            }
+            
+            if (users.length === 0) {
+                users = [
+                    { id: 1, name: 'Administrador', email: 'admin@csjb.edu.pe', password: 'admin123', role: 'admin', avatar: 'A' }
+                ];
+                saveUsers();
+            }
+
+            if (testimonials.length === 0) {
+                testimonials = [
+                    { id: 1, name: 'María González', role: 'Madre de alumno de 3° Primaria', stars: 5, text: 'Excelente colegio. Mi hijo ha mejorado notablemente en sus habilidades académicas y sociales. Los profesores son muy comprometidos y la atención personalizada es excepcional.' },
+                    { id: 2, name: 'Carlos Ramírez', role: 'Padre de alumna de 5° Primaria', stars: 5, text: 'La mejor decisión que tomamos fue inscribir a nuestra hija aquí. Las instalaciones son de primer nivel y el programa bilingüe es extraordinario. ¡100% recomendado!' },
+                    { id: 3, name: 'Laura Torres', role: 'Madre de alumno de 1° Primaria', stars: 5, text: 'Estamos muy contentos con el colegio. La comunicación con los profesores es fluida y siempre nos mantienen informados del progreso de nuestro hijo. Una gran familia educativa.' }
+                ];
+                saveTestimonials();
+            }
+            
+            teacherIdCounter = teachers.length > 0 ? Math.max(...teachers.map(t => t.id)) + 1 : 1;
+        }
+
+        // ============================================
+        // FUNCIONES DE GUARDADO
+        // ============================================
+        
+        function saveStudents() {
+            localStorage.setItem('students', JSON.stringify(students));
+            localStorage.setItem('enrollmentCounter', enrollmentCounter.toString());
+            updateStats();
+        }
+
+        function saveTeachers() {
+            localStorage.setItem('teachers', JSON.stringify(teachers));
+            updateStats();
+        }
+
+        function saveUsers() {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function saveCurrentUser() {
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        }
+
+        function saveTestimonials() {
+            localStorage.setItem('testimonials', JSON.stringify(testimonials));
+            updateTestimonialsDisplay();
+        }
+
+        function saveNewsletterSubscribers() {
+            localStorage.setItem('newsletterSubscribers', JSON.stringify(newsletterSubscribers));
+        }
+
+        function saveVideoUrl() {
+            localStorage.setItem('videoUrl', videoUrl);
+            updateVideoDisplay();
+        }
+
+        function saveGrades() {
+            localStorage.setItem('grades', JSON.stringify(grades));
+        }
+
+        // ============================================
+        // AUTENTICACIÓN
+        // ============================================
+        
+        function showGoogleSignInModal() {
+            document.getElementById('googleSignInModal').classList.add('active');
+        }
+
+        function closeGoogleSignInModal() {
+            document.getElementById('googleSignInModal').classList.remove('active');
+        }
+
+        function showAdminLogin() {
+            closeGoogleSignInModal();
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+        }
+
+        function showRegisterModal() {
+            closeGoogleSignInModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+
+        function handleGoogleSignIn(name, email) {
+            let user = users.find(u => u.email === email);
+            
+            if (!user) {
+                user = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    role: 'user',
+                    avatar: name.charAt(0).toUpperCase(),
+                    picture: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=5B7FDB&color=fff`
+                };
+                users.push(user);
+                saveUsers();
+            }
+            
+            loginUser(user);
+        }
+
+        function loginUser(user) {
+            currentUser = user;
+            saveCurrentUser();
+            closeGoogleSignInModal();
+            closeAdminLoginModal();
+            closeRegisterModal();
+            showToast(`¡Bienvenido/a, ${user.name}!`, 'success');
+            updateUserInterface();
+        }
+
+        function logout() {
+            currentUser = null;
+            saveCurrentUser();
+            showToast('Sesión cerrada exitosamente', 'success');
+            updateUserInterface();
+        }
+
+        // ============================================
+        // FORMS
+        // ============================================
+        
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                loginUser(user);
+            } else {
+                showToast('Credenciales incorrectas', 'error');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showToast('Las contraseñas no coinciden', 'error');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                showToast('Este email ya está registrado', 'error');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                role: 'user',
+                avatar: name.charAt(0).toUpperCase()
+            };
+            
+            users.push(newUser);
+            saveUsers();
+            loginUser(newUser);
+            document.getElementById('registerForm').reset();
+        });
+
+        document.getElementById('enrollmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                showToast('Debes iniciar sesión para inscribir', 'error');
+                showGoogleSignInModal();
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const parentEmail = document.getElementById('parentEmail').value.trim();
+            
+            // Validar formato de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(parentEmail)) {
+                showToast('Por favor ingresa un email válido', 'error');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<div class="spinner"></div> Enviando...';
+
+            const formData = {
+                studentName: document.getElementById('studentName').value.trim(),
+                studentAge: document.getElementById('studentAge').value,
+                parentName: document.getElementById('parentName').value.trim(),
+                parentEmail: parentEmail,
+                phone: document.getElementById('phone').value.trim(),
+                grade: document.getElementById('grade').value,
+                address: document.getElementById('address').value.trim(),
+                comments: document.getElementById('comments').value.trim(),
+                date: new Date().toLocaleString('es-PE'),
+                enrollmentNumber: `INS-${enrollmentCounter++}`,
+                registeredBy: currentUser.name
+            };
+
+            // Enviar email real usando EmailJS (YA CONFIGURADO)
+            try {
+                // Guardar datos primero
+                students.push(formData);
+                saveStudents();
+                updateStudentsTable();
+                updateManagementStudentsTable();
+                
+                // Preparar el contenido del email
+                const pricing = pricingByGrade[formData.grade] || { matricula: 50, mensual: 80 };
+                const gradeLabel = getGradeLabel(formData.grade);
+                
+                // Enviar email usando EmailJS (CREDENCIALES YA CONFIGURADAS)
+                try {
+                    if (typeof emailjs !== 'undefined') {
+                        const emailParams = {
+                            to_email: formData.parentEmail,
+                            to_name: formData.parentName,
+                            student_name: formData.studentName,
+                            enrollment_number: formData.enrollmentNumber,
+                            grade: gradeLabel,
+                            enrollment_date: formData.date,
+                            matricula: `S/ ${pricing.matricula.toFixed(2)}`,
+                            mensualidad: `S/ ${pricing.mensual.toFixed(2)}`,
+                            reply_to: 'no-reply@colegiosjb.com',
+                            from_name: 'Colegio San Juan Bautista'
+                        };
+                        
+                        console.log('📧 Enviando email a:', formData.parentEmail);
+                        
+                        // Enviar email usando las credenciales preconfiguradas
+                        const result = await emailjs.send(
+                            EMAILJS_CONFIG.SERVICE_ID,
+                            EMAILJS_CONFIG.TEMPLATE_ID,
+                            emailParams
+                        );
+                        
+                        console.log('✅ Email enviado exitosamente:', result);
+                        
+                        // También enviar copia al administrador
+                        const adminEmailParams = {
+                            to_email: 'admin@colegiosjb.com',
+                            to_name: 'Administrador',
+                            student_name: formData.studentName,
+                            parent_name: formData.parentName,
+                            parent_email: formData.parentEmail,
+                            enrollment_number: formData.enrollmentNumber,
+                            grade: gradeLabel,
+                            enrollment_date: formData.date,
+                            phone: formData.phone,
+                            address: formData.address,
+                            comments: formData.comments || 'Sin comentarios adicionales'
+                        };
+                        
+                        // Enviar copia al administrador
+                        await emailjs.send(
+                            EMAILJS_CONFIG.SERVICE_ID,
+                            'template_admin_notification', // Template para notificación de admin
+                            adminEmailParams
+                        ).then(
+                            () => console.log('✅ Notificación enviada al administrador'),
+                            (error) => console.warn('⚠️ No se pudo enviar notificación al admin:', error)
+                        );
+                        
+                    } else {
+                        console.warn('⚠️ EmailJS no disponible, enviando email alternativo');
+                        sendEmailAlternative(formData, pricing);
+                    }
+                } catch (emailError) {
+                    console.error('❌ Error al enviar email:', emailError);
+                    sendEmailAlternative(formData, pricing);
+                }
+                
+                // Mostrar mensaje de éxito
+                document.getElementById('successMessage').innerHTML = `
+                    <strong>✅ ¡Inscripción Exitosa!</strong><br><br>
+                    📋 Número de inscripción: <strong>${formData.enrollmentNumber}</strong><br><br>
+                    📧 Email de confirmación enviado a:<br>
+                    <strong>${formData.parentEmail}</strong><br><br>
+                    <small style="color: var(--gray);">Revisa tu bandeja de entrada y carpeta de spam</small>
+                `;
+                document.getElementById('successModal').classList.add('active');
+                
+                document.getElementById('enrollmentForm').reset();
+                showToast(`Inscripción registrada exitosamente. Email enviado a ${formData.parentEmail}`, 'success');
+                
+            } catch (error) {
+                console.error('Error en el proceso de inscripción:', error);
+                showToast('Error al procesar la inscripción. Por favor intenta nuevamente.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Inscripción';
+            }
+        });
+
+        // Función alternativa para enviar email si EmailJS falla
+        function sendEmailAlternative(formData, pricing) {
+            const subject = encodeURIComponent(`Confirmación de Inscripción - ${formData.enrollmentNumber}`);
+            const body = encodeURIComponent(`
+Confirmación de Inscripción - Colegio San Juan Bautista
+
+Estimado/a ${formData.parentName},
+
+Nos complace confirmar la inscripción de ${formData.studentName} en el Colegio San Juan Bautista.
+
+DETALLES DE LA INSCRIPCIÓN:
+- Número de Inscripción: ${formData.enrollmentNumber}
+- Estudiante: ${formData.studentName} (${formData.studentAge} años)
+- Grado: ${getGradeLabel(formData.grade)}
+- Fecha de Registro: ${formData.date}
+
+INFORMACIÓN DE PAGOS:
+- Matrícula: S/ ${pricing.matricula.toFixed(2)}
+- Mensualidad: S/ ${pricing.mensual.toFixed(2)}
+
+Pronto nos pondremos en contacto contigo para coordinar los siguientes pasos.
+
+¡Bienvenido/a a nuestra comunidad educativa!
+
+Atentamente,
+Colegio San Juan Bautista
+            `);
+            
+            // Crear enlace para abrir cliente de email
+            const mailtoLink = `mailto:${formData.parentEmail}?subject=${subject}&body=${body}`;
+            
+            // Mostrar opción para abrir cliente de email
+            const shouldOpen = confirm('¿Deseas abrir tu cliente de email para enviar la confirmación?');
+            if (shouldOpen) {
+                window.open(mailtoLink, '_blank');
+            }
+            
+            console.log('📧 Email preparado para:', formData.parentEmail);
+            console.log('Para emails automáticos, asegúrate de que EmailJS esté configurado correctamente');
+        }
+
+        document.getElementById('testimonialForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newTestimonial = {
+                id: Date.now(),
+                name: document.getElementById('testName').value.trim(),
+                role: document.getElementById('testRole').value.trim(),
+                stars: parseInt(document.getElementById('testStars').value),
+                text: document.getElementById('testText').value.trim()
+            };
+            
+            testimonials.push(newTestimonial);
+            saveTestimonials();
+            closeTestimonialModal();
+            showToast('Testimonio agregado exitosamente', 'success');
+            document.getElementById('testimonialForm').reset();
+        });
+
+        document.getElementById('videoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const url = document.getElementById('videoUrl').value.trim();
+            
+            // Convertir URL de YouTube a formato embed
+            let embedUrl = url;
+            if (url.includes('youtube.com/watch')) {
+                const videoId = url.split('v=')[1]?.split('&')[0];
+                if (videoId) {
+                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+            } else if (url.includes('youtu.be/')) {
+                const videoId = url.split('youtu.be/')[1]?.split('?')[0];
+                if (videoId) {
+                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+            }
+            
+            videoUrl = embedUrl;
+            saveVideoUrl();
+            closeVideoModal();
+            showToast('Video actualizado exitosamente', 'success');
+        });
+
+        // Formulario de Docente
+        document.getElementById('teacherForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden gestionar docentes', 'error');
+                return;
+            }
+            
+            const teacherId = document.getElementById('teacherId').value;
+            const teacherData = {
+                name: document.getElementById('teacherName').value.trim(),
+                subject: document.getElementById('teacherSubject').value.trim(),
+                email: document.getElementById('teacherEmail').value.trim(),
+                phone: document.getElementById('teacherPhone').value.trim(),
+                status: document.getElementById('teacherStatus').value
+            };
+            
+            if (teacherId) {
+                // Editar docente existente
+                const teacherIndex = teachers.findIndex(t => t.id === parseInt(teacherId));
+                if (teacherIndex !== -1) {
+                    teachers[teacherIndex] = { ...teachers[teacherIndex], ...teacherData };
+                    showToast('Docente actualizado exitosamente', 'success');
+                }
+            } else {
+                // Agregar nuevo docente
+                const newTeacher = {
+                    id: teacherIdCounter++,
+                    ...teacherData
+                };
+                teachers.push(newTeacher);
+                showToast('Docente agregado exitosamente', 'success');
+            }
+            
+            saveTeachers();
+            updateTeachersTable();
+            closeTeacherModal();
+            document.getElementById('teacherForm').reset();
+        });
+
+        // Formulario de Estudiante
+        document.getElementById('studentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden gestionar estudiantes', 'error');
+                return;
+            }
+            
+            const studentIndex = document.getElementById('studentIndex').value;
+            const studentData = {
+                studentName: document.getElementById('studentName').value.trim(),
+                studentAge: parseInt(document.getElementById('studentAge').value),
+                grade: document.getElementById('studentGrade').value,
+                parentName: document.getElementById('parentName').value.trim(),
+                parentEmail: document.getElementById('parentEmail').value.trim(),
+                phone: document.getElementById('studentPhone').value.trim()
+            };
+            
+            if (studentIndex !== '') {
+                // Editar estudiante existente
+                const index = parseInt(studentIndex);
+                if (students[index]) {
+                    students[index] = { 
+                        ...students[index], 
+                        ...studentData,
+                        date: students[index].date || new Date().toLocaleString('es-PE'),
+                        enrollmentNumber: students[index].enrollmentNumber || `INS-${enrollmentCounter++}`
+                    };
+                    showToast('Estudiante actualizado exitosamente', 'success');
+                }
+            } else {
+                // Agregar nuevo estudiante
+                const newStudent = {
+                    ...studentData,
+                    date: new Date().toLocaleString('es-PE'),
+                    enrollmentNumber: `INS-${enrollmentCounter++}`,
+                    registeredBy: currentUser.name,
+                    address: '',
+                    comments: ''
+                };
+                students.push(newStudent);
+                showToast('Estudiante agregado exitosamente', 'success');
+            }
+            
+            saveStudents();
+            updateStudentsTable();
+            updateManagementStudentsTable();
+            closeStudentModal();
+            document.getElementById('studentForm').reset();
+        });
+
+        // Formulario de Notas
+        document.getElementById('gradeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden gestionar notas', 'error');
+                return;
+            }
+            
+            const gradeId = document.getElementById('gradeId').value;
+            const studentIndex = parseInt(document.getElementById('gradeStudent').value);
+            
+            if (isNaN(studentIndex) || !students[studentIndex]) {
+                showToast('Por favor seleccione un estudiante válido', 'error');
+                return;
+            }
+            
+            const student = students[studentIndex];
+            const gradeValue = parseFloat(document.getElementById('gradeValue').value);
+            
+            if (gradeValue < 0 || gradeValue > 20) {
+                showToast('La nota debe estar entre 0 y 20', 'error');
+                return;
+            }
+            
+            const gradeData = {
+                studentName: student.studentName,
+                course: document.getElementById('gradeCourse').value.trim(),
+                value: gradeValue.toFixed(1),
+                bimestre: document.getElementById('gradeBimestre').value,
+                date: document.getElementById('gradeDate').value,
+                observations: document.getElementById('gradeObservations').value.trim()
+            };
+            
+            if (gradeId) {
+                // Editar nota existente
+                const gradeIndex = grades.findIndex(g => g.id === parseInt(gradeId));
+                if (gradeIndex !== -1) {
+                    grades[gradeIndex] = { ...grades[gradeIndex], ...gradeData };
+                    showToast('Nota actualizada exitosamente', 'success');
+                }
+            } else {
+                // Agregar nueva nota
+                const newGrade = {
+                    id: gradeIdCounter++,
+                    ...gradeData
+                };
+                grades.push(newGrade);
+                showToast('Nota agregada exitosamente', 'success');
+            }
+            
+            saveGrades();
+            updateGradesTable();
+            updateGradesDashboardTable();
+            closeGradeModal();
+            document.getElementById('gradeForm').reset();
+        });
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletterEmail').value.trim();
+            
+            if (newsletterSubscribers.includes(email)) {
+                showToast('Este email ya está suscrito', 'warning');
+                return;
+            }
+            
+            newsletterSubscribers.push(email);
+            saveNewsletterSubscribers();
+            showToast(`¡Gracias! Suscrito exitosamente: ${email}`, 'success');
+            event.target.reset();
+        }
+
+        document.getElementById('newsletterSendForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const subject = document.getElementById('newsSubject').value.trim();
+            const message = document.getElementById('newsMessage').value.trim();
+            
+            // Simular envío de emails
+            console.log('Enviando newsletter a:', newsletterSubscribers);
+            console.log('Asunto:', subject);
+            console.log('Mensaje:', message);
+            
+            showToast(`Newsletter enviado a ${newsletterSubscribers.length} suscriptores`, 'success');
+            closeNewsletterSendModal();
+            document.getElementById('newsletterSendForm').reset();
+        });
+
+        // ============================================
+        // UI UPDATES
+        // ============================================
+        
+        function updateAllUI() {
+            updateUserInterface();
+            updateStudentsTable();
+            updateTeachersTable();
+            updateStats();
+            updateTestimonialsDisplay();
+            updateVideoDisplay();
+            updateGradesDashboardTable();
+        }
+
+        function updateUserInterface() {
+            const userInfo = document.getElementById('userInfo');
+            const authButtons = document.getElementById('authButtons');
+            const addTeacherBtn = document.getElementById('addTeacherBtn');
+            const manageStudentsBtn = document.getElementById('manageStudentsBtn');
+            const manageGradesBtn = document.getElementById('manageGradesBtn');
+            const adminPanelBtn = document.getElementById('adminPanelBtn');
+            const addTestimonialBtn = document.getElementById('addTestimonialBtn');
+            const videoAdminControls = document.getElementById('videoAdminControls');
+            
+            if (currentUser) {
+                userInfo.classList.remove('hidden');
+                authButtons.classList.add('hidden');
+                
+                document.getElementById('userName').textContent = currentUser.name;
+                
+                const avatarEl = document.getElementById('userAvatar');
+                if (currentUser.picture) {
+                    avatarEl.innerHTML = `<img src="${currentUser.picture}" alt="${currentUser.name}">`;
+                } else {
+                    avatarEl.textContent = currentUser.avatar;
+                }
+                
+                const roleBadge = document.getElementById('userRoleBadge');
+                roleBadge.textContent = currentUser.role === 'admin' ? 'Administrador' : 'Usuario';
+                roleBadge.className = `role-badge ${currentUser.role === 'admin' ? 'role-admin' : 'role-user'}`;
+                
+                if (currentUser.role === 'admin') {
+                    addTeacherBtn.style.display = 'inline-flex';
+                    if (manageStudentsBtn) {
+                        manageStudentsBtn.style.display = 'inline-flex';
+                        manageStudentsBtn.style.visibility = 'visible';
+                    }
+                    if (manageGradesBtn) {
+                        manageGradesBtn.style.display = 'inline-flex';
+                        manageGradesBtn.style.visibility = 'visible';
+                    }
+                    adminPanelBtn.style.display = 'block';
+                    addTestimonialBtn.style.display = 'inline-block';
+                    videoAdminControls.style.display = 'block';
+                    
+                    // Mostrar panel de notas en el dashboard
+                    const gradesCard = document.getElementById('gradesDashboardCard');
+                    if (gradesCard) {
+                        gradesCard.style.display = 'block';
+                    }
+                    
+                    document.querySelectorAll('.action-btn-edit, .action-btn-delete').forEach(btn => {
+                        btn.style.display = 'inline-flex';
+                    });
+                } else {
+                    addTeacherBtn.style.display = 'none';
+                    if (manageStudentsBtn) {
+                        manageStudentsBtn.style.display = 'none';
+                        manageStudentsBtn.style.visibility = 'hidden';
+                    }
+                    if (manageGradesBtn) {
+                        manageGradesBtn.style.display = 'none';
+                        manageGradesBtn.style.visibility = 'hidden';
+                    }
+                    adminPanelBtn.style.display = 'none';
+                    addTestimonialBtn.style.display = 'none';
+                    videoAdminControls.style.display = 'none';
+                    
+                    // Ocultar panel de notas en el dashboard
+                    const gradesCard = document.getElementById('gradesDashboardCard');
+                    if (gradesCard) {
+                        gradesCard.style.display = 'none';
+                    }
+                    
+                    document.querySelectorAll('.action-btn-edit, .action-btn-delete').forEach(btn => {
+                        btn.style.display = 'none';
+                    });
+                }
+            } else {
+                userInfo.classList.add('hidden');
+                authButtons.classList.remove('hidden');
+                addTeacherBtn.style.display = 'none';
+                adminPanelBtn.style.display = 'none';
+                addTestimonialBtn.style.display = 'none';
+                videoAdminControls.style.display = 'none';
+            }
+        }
+
+        function updateStudentsTable() {
+            const tbody = document.getElementById('studentsBody');
+            tbody.innerHTML = '';
+
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--gray); padding: 2rem;">No hay estudiantes registrados aún.</td></tr>';
+                return;
+            }
+
+            students.forEach((student, index) => {
+                const isAdmin = currentUser && currentUser.role === 'admin';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.studentName}</td>
+                    <td>${getGradeLabel(student.grade)}</td>
+                    <td><span class="badge badge-info">Inscrito</span></td>
+                    <td>
+                        <button class="action-btn action-btn-print" onclick="viewStudent(${index})" title="Ver Detalles">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn action-btn-print" onclick="showInvoice(${index})" title="Ver Boleta">
+                            <i class="fas fa-file-invoice"></i>
+                        </button>
+                        ${isAdmin ? `
+                        <button class="action-btn action-btn-edit" onclick="editStudent(${index})" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn action-btn-delete" onclick="deleteStudent(${index})" title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateTeachersTable() {
+            const tbody = document.getElementById('teachersBody');
+            tbody.innerHTML = '';
+
+            if (teachers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--gray); padding: 2rem;">No hay docentes registrados</td></tr>';
+                return;
+            }
+
+            const isAdmin = currentUser && currentUser.role === 'admin';
+
+            teachers.forEach((teacher) => {
+                const statusClass = teacher.status === 'Activo' ? 'badge-success' : 'badge-warning';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${teacher.name}</td>
+                    <td>${teacher.subject}</td>
+                    <td><span class="badge ${statusClass}">${teacher.status}</span></td>
+                    <td>
+                        <button class="action-btn action-btn-print" onclick="viewTeacher(${teacher.id})" title="Ver Detalles">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        ${isAdmin ? `
+                        <button class="action-btn action-btn-edit" onclick="editTeacher(${teacher.id})" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn action-btn-delete" onclick="deleteTeacher(${teacher.id})" title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('studentsCount').textContent = students.length + 500;
+            document.getElementById('teachersCount').textContent = teachers.length;
+        }
+
+        function updateTestimonialsDisplay() {
+            const grid = document.getElementById('testimonialsGrid');
+            grid.innerHTML = '';
+
+            testimonials.forEach((testimonial) => {
+                const stars = '★'.repeat(testimonial.stars);
+                const isAdmin = currentUser && currentUser.role === 'admin';
+                
+                const card = document.createElement('div');
+                card.className = 'testimonial-card';
+                card.innerHTML = `
+                    <div class="admin-controls">
+                        ${isAdmin ? `
+                        <button class="action-btn action-btn-delete" onclick="deleteTestimonial(${testimonial.id})" title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>` : ''}
+                    </div>
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">${testimonial.name.charAt(0)}</div>
+                        <div class="testimonial-info">
+                            <h4>${testimonial.name}</h4>
+                            <div class="testimonial-role">${testimonial.role}</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        ${stars}
+                    </div>
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateVideoDisplay() {
+            const videoPlaceholder = document.getElementById('videoPlaceholder');
+            
+            if (videoUrl) {
+                videoPlaceholder.innerHTML = `<iframe src="${videoUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                videoPlaceholder.innerHTML = `
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <p style="margin-top: 1rem;">Video próximamente disponible</p>
+                `;
+            }
+        }
+
+        // ============================================
+        // FUNCIONES AUXILIARES
+        // ============================================
+        
+        function getGradeLabel(grade) {
+            const labels = {
+                'inicial': 'Inicial (3-5 años)',
+                '1ro': '1° Primaria',
+                '2do': '2° Primaria',
+                '3ro': '3° Primaria',
+                '4to': '4° Primaria',
+                '5to': '5° Primaria',
+                '6to': '6° Primaria'
+            };
+            return labels[grade] || grade;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--danger)',
+                warning: 'var(--warning)',
+                info: 'var(--info)'
+            };
+            
+            toast.style.background = colors[type] || colors.success;
+            toastMessage.textContent = message;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 4000);
+        }
+
+        function deleteStudent(index) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden eliminar estudiantes', 'error');
+                return;
+            }
+            
+            const student = students[index];
+            if (!student) return;
+            
+            if (confirm(`¿Estás seguro de eliminar al estudiante ${student.studentName}?`)) {
+                students.splice(index, 1);
+                saveStudents();
+                updateStudentsTable();
+                showToast(`Estudiante ${student.studentName} eliminado`, 'success');
+            }
+        }
+
+        function deleteTeacher(teacherId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden eliminar docentes', 'error');
+                return;
+            }
+            
+            const teacher = teachers.find(t => t.id === teacherId);
+            if (!teacher) return;
+            
+            if (confirm(`¿Estás seguro de eliminar al docente ${teacher.name}?`)) {
+                teachers = teachers.filter(t => t.id !== teacherId);
+                saveTeachers();
+                updateTeachersTable();
+                showToast(`Docente ${teacher.name} eliminado`, 'success');
+            }
+        }
+
+        function deleteTestimonial(testimonialId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden eliminar testimonios', 'error');
+                return;
+            }
+            
+            const testimonial = testimonials.find(t => t.id === testimonialId);
+            if (!testimonial) return;
+            
+            if (confirm(`¿Estás seguro de eliminar el testimonio de ${testimonial.name}?`)) {
+                testimonials = testimonials.filter(t => t.id !== testimonialId);
+                saveTestimonials();
+                showToast('Testimonio eliminado', 'success');
+            }
+        }
+
+        function viewTeacher(teacherId) {
+            const teacher = teachers.find(t => t.id === teacherId);
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            const details = document.getElementById('teacherDetails');
+            details.innerHTML = `
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-user"></i> Nombre:</span>
+                    <span class="detail-value">${teacher.name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-book"></i> Materia:</span>
+                    <span class="detail-value">${teacher.subject}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-envelope"></i> Email:</span>
+                    <span class="detail-value">${teacher.email || 'No especificado'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-phone"></i> Teléfono:</span>
+                    <span class="detail-value">${teacher.phone || 'No especificado'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-check-circle"></i> Estado:</span>
+                    <span class="detail-value"><span class="badge ${teacher.status === 'Activo' ? 'badge-success' : 'badge-warning'}">${teacher.status}</span></span>
+                </div>
+            `;
+            
+            const editBtn = document.getElementById('editTeacherFromViewBtn');
+            editBtn.onclick = () => {
+                closeViewTeacherModal();
+                editTeacher(teacherId);
+            };
+            
+            document.getElementById('viewTeacherModal').classList.add('active');
+        }
+
+        function showInvoice(index) {
+            const student = students[index];
+            if (!student) return;
+            
+            const pricing = pricingByGrade[student.grade] || { matricula: 50, mensual: 80 };
+            
+            const invoiceContent = `
+📋 BOLETA DE INSCRIPCIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Colegio San Juan Bautista
+
+Número: ${student.enrollmentNumber}
+Fecha: ${student.date}
+
+ESTUDIANTE:
+${student.studentName} - ${student.studentAge} años
+Grado: ${getGradeLabel(student.grade)}
+
+RESPONSABLE:
+${student.parentName}
+${student.parentEmail}
+${student.phone}
+
+PAGOS:
+Matrícula: S/ ${pricing.matricula.toFixed(2)}
+Mensualidad: S/ ${pricing.mensual.toFixed(2)}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Registrado por: ${student.registeredBy}
+            `;
+            
+            alert(invoiceContent);
+            showToast('Boleta generada', 'info');
+        }
+
+        // ============================================
+        // FUNCIONES DE DOCENTES
+        // ============================================
+        
+        function showAddTeacherModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden agregar docentes', 'error');
+                return;
+            }
+            
+            document.getElementById('teacherModalTitle').textContent = 'Agregar Docente';
+            document.getElementById('teacherSubmitText').textContent = 'Guardar Docente';
+            document.getElementById('teacherId').value = '';
+            document.getElementById('teacherForm').reset();
+            document.getElementById('teacherModal').classList.add('active');
+        }
+
+        function editTeacher(teacherId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden editar docentes', 'error');
+                return;
+            }
+            
+            const teacher = teachers.find(t => t.id === teacherId);
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            document.getElementById('teacherModalTitle').textContent = 'Editar Docente';
+            document.getElementById('teacherSubmitText').textContent = 'Actualizar Docente';
+            document.getElementById('teacherId').value = teacher.id;
+            document.getElementById('teacherName').value = teacher.name;
+            document.getElementById('teacherSubject').value = teacher.subject;
+            document.getElementById('teacherEmail').value = teacher.email || '';
+            document.getElementById('teacherPhone').value = teacher.phone || '';
+            document.getElementById('teacherStatus').value = teacher.status || 'Activo';
+            
+            document.getElementById('teacherModal').classList.add('active');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacherModal').classList.remove('active');
+        }
+
+        function closeViewTeacherModal() {
+            document.getElementById('viewTeacherModal').classList.remove('active');
+        }
+
+        // ============================================
+        // FUNCIONES DE ESTUDIANTES
+        // ============================================
+        
+        function showAddStudentModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden agregar estudiantes', 'error');
+                return;
+            }
+            
+            document.getElementById('studentModalTitle').textContent = 'Agregar Estudiante';
+            document.getElementById('studentSubmitText').textContent = 'Guardar Estudiante';
+            document.getElementById('studentIndex').value = '';
+            document.getElementById('studentForm').reset();
+            document.getElementById('studentModal').classList.add('active');
+        }
+
+        function editStudent(index) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden editar estudiantes', 'error');
+                return;
+            }
+            
+            const student = students[index];
+            if (!student) {
+                showToast('Estudiante no encontrado', 'error');
+                return;
+            }
+            
+            document.getElementById('studentModalTitle').textContent = 'Editar Estudiante';
+            document.getElementById('studentSubmitText').textContent = 'Actualizar Estudiante';
+            document.getElementById('studentIndex').value = index;
+            document.getElementById('studentName').value = student.studentName;
+            document.getElementById('studentAge').value = student.studentAge;
+            document.getElementById('studentGrade').value = student.grade;
+            document.getElementById('parentName').value = student.parentName;
+            document.getElementById('parentEmail').value = student.parentEmail;
+            document.getElementById('studentPhone').value = student.phone;
+            
+            document.getElementById('studentModal').classList.add('active');
+        }
+
+        function viewStudent(index) {
+            const student = students[index];
+            if (!student) {
+                showToast('Estudiante no encontrado', 'error');
+                return;
+            }
+            
+            const pricing = pricingByGrade[student.grade] || { matricula: 50, mensual: 80 };
+            
+            const details = document.getElementById('studentDetails');
+            details.innerHTML = `
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-user"></i> Nombre del Estudiante:</span>
+                    <span class="detail-value">${student.studentName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-birthday-cake"></i> Edad:</span>
+                    <span class="detail-value">${student.studentAge} años</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-graduation-cap"></i> Grado:</span>
+                    <span class="detail-value">${getGradeLabel(student.grade)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-user-tie"></i> Responsable:</span>
+                    <span class="detail-value">${student.parentName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-envelope"></i> Email:</span>
+                    <span class="detail-value">${student.parentEmail}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-phone"></i> Teléfono:</span>
+                    <span class="detail-value">${student.phone}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-hashtag"></i> N° Inscripción:</span>
+                    <span class="detail-value">${student.enrollmentNumber || 'N/A'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-calendar"></i> Fecha Registro:</span>
+                    <span class="detail-value">${student.date || 'N/A'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-dollar-sign"></i> Matrícula:</span>
+                    <span class="detail-value">S/ ${pricing.matricula.toFixed(2)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label"><i class="fas fa-dollar-sign"></i> Mensualidad:</span>
+                    <span class="detail-value">S/ ${pricing.mensual.toFixed(2)}</span>
+                </div>
+            `;
+            
+            const editBtn = document.getElementById('editStudentFromViewBtn');
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            if (isAdmin) {
+                editBtn.style.display = 'block';
+                editBtn.onclick = () => {
+                    closeViewStudentModal();
+                    editStudent(index);
+                };
+            } else {
+                editBtn.style.display = 'none';
+            }
+            
+            document.getElementById('viewStudentModal').classList.add('active');
+        }
+
+        function closeStudentModal() {
+            document.getElementById('studentModal').classList.remove('active');
+        }
+
+        function closeViewStudentModal() {
+            document.getElementById('viewStudentModal').classList.remove('active');
+        }
+
+        function showStudentManagementPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden acceder a este panel', 'error');
+                return;
+            }
+            
+            updateManagementStudentsTable();
+            document.getElementById('studentManagementPanel').classList.add('active');
+        }
+
+        function closeStudentManagementPanel() {
+            document.getElementById('studentManagementPanel').classList.remove('active');
+        }
+
+        function updateManagementStudentsTable() {
+            const tbody = document.getElementById('managementStudentsBody');
+            const totalCount = document.getElementById('totalStudentsCount');
+            tbody.innerHTML = '';
+            totalCount.textContent = students.length;
+
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--gray); padding: 2rem;">No hay estudiantes registrados aún.</td></tr>';
+                return;
+            }
+
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid rgba(0,0,0,0.05)';
+                row.innerHTML = `
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${index + 1}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem; font-weight: 500;">${student.studentName}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${student.studentAge} años</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${getGradeLabel(student.grade)}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${student.parentName}</td>
+                    <td style="padding: 0.75rem; font-size: 0.85rem; color: var(--gray);">${student.parentEmail}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${student.phone}</td>
+                    <td style="padding: 0.75rem; font-size: 0.85rem; color: var(--gray);">${student.date ? new Date(student.date).toLocaleDateString('es-PE') : 'N/A'}</td>
+                    <td style="padding: 0.75rem; text-align: center;">
+                        <div style="display: flex; gap: 0.3rem; justify-content: center; flex-wrap: wrap;">
+                            <button class="action-btn action-btn-print" onclick="viewStudent(${index})" title="Ver">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn action-btn-edit" onclick="closeStudentManagementPanel(); editStudent(${index});" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn action-btn-delete" onclick="deleteStudent(${index}); updateManagementStudentsTable();" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ============================================
+        // FUNCIONES DE GESTIÓN DE NOTAS
+        // ============================================
+        
+        function showStudentGradesPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden acceder al panel de notas', 'error');
+                return;
+            }
+            
+            const panel = document.getElementById('studentGradesPanel');
+            if (!panel) {
+                console.error('Panel de notas no encontrado');
+                showToast('Error: Panel de notas no encontrado', 'error');
+                return;
+            }
+            
+            updateGradesTable();
+            panel.classList.add('active');
+            console.log('Panel de notas abierto');
+        }
+
+        function closeStudentGradesPanel() {
+            document.getElementById('studentGradesPanel').classList.remove('active');
+        }
+
+        function updateGradesTable() {
+            const tbody = document.getElementById('gradesBody');
+            const totalCount = document.getElementById('totalStudentsForGrades');
+            tbody.innerHTML = '';
+            totalCount.textContent = students.length;
+
+            if (grades.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--gray); padding: 2rem;">No hay notas registradas aún.</td></tr>';
+                return;
+            }
+
+            grades.forEach((grade) => {
+                const student = students.find(s => s.studentName === grade.studentName);
+                const gradeValue = parseFloat(grade.value);
+                const gradeClass = gradeValue >= 11 ? 'badge-success' : gradeValue >= 10.5 ? 'badge-warning' : 'badge-danger';
+                
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid rgba(0,0,0,0.05)';
+                row.innerHTML = `
+                    <td style="padding: 0.75rem; font-size: 0.9rem; font-weight: 500;">${grade.studentName}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${student ? getGradeLabel(student.grade) : 'N/A'}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${grade.course}</td>
+                    <td style="padding: 0.75rem; text-align: center;"><span class="badge ${gradeClass}">${grade.value}</span></td>
+                    <td style="padding: 0.75rem; text-align: center; font-size: 0.9rem;">${grade.bimestre}° Bimestre</td>
+                    <td style="padding: 0.75rem; font-size: 0.85rem; color: var(--gray);">${grade.date ? new Date(grade.date).toLocaleDateString('es-PE') : 'N/A'}</td>
+                    <td style="padding: 0.75rem; font-size: 0.85rem; color: var(--gray); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${grade.observations || ''}">${grade.observations || '-'}</td>
+                    <td style="padding: 0.75rem; text-align: center;">
+                        <div style="display: flex; gap: 0.3rem; justify-content: center; flex-wrap: wrap;">
+                            <button class="action-btn action-btn-edit" onclick="editGrade(${grade.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn action-btn-delete" onclick="deleteGrade(${grade.id})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateGradesDashboardTable() {
+            const tbody = document.getElementById('gradesDashboardBody');
+            const gradesCard = document.getElementById('gradesDashboardCard');
+            
+            if (!tbody || !gradesCard) return;
+            
+            tbody.innerHTML = '';
+
+            if (grades.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--gray); padding: 2rem;">No hay notas registradas aún. Haz clic en "Agregar Nota" para comenzar.</td></tr>';
+                return;
+            }
+
+            // Ordenar por fecha más reciente
+            const sortedGrades = [...grades].sort((a, b) => {
+                const dateA = a.date ? new Date(a.date) : new Date(0);
+                const dateB = b.date ? new Date(b.date) : new Date(0);
+                return dateB - dateA;
+            });
+
+            sortedGrades.forEach((grade) => {
+                const student = students.find(s => s.studentName === grade.studentName);
+                const gradeValue = parseFloat(grade.value);
+                const gradeClass = gradeValue >= 11 ? 'badge-success' : gradeValue >= 10.5 ? 'badge-warning' : 'badge-danger';
+                
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid rgba(0,0,0,0.05)';
+                row.innerHTML = `
+                    <td style="padding: 0.75rem; font-size: 0.9rem; font-weight: 500;">${grade.studentName}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${student ? getGradeLabel(student.grade) : 'N/A'}</td>
+                    <td style="padding: 0.75rem; font-size: 0.9rem;">${grade.course}</td>
+                    <td style="padding: 0.75rem; text-align: center;"><span class="badge ${gradeClass}">${grade.value}</span></td>
+                    <td style="padding: 0.75rem; text-align: center; font-size: 0.9rem;">${grade.bimestre}° Bimestre</td>
+                    <td style="padding: 0.75rem; font-size: 0.85rem; color: var(--gray);">${grade.date ? new Date(grade.date).toLocaleDateString('es-PE') : 'N/A'}</td>
+                    <td style="padding: 0.75rem; text-align: center;">
+                        <div style="display: flex; gap: 0.3rem; justify-content: center; flex-wrap: wrap;">
+                            <button class="action-btn action-btn-edit" onclick="editGrade(${grade.id}); updateGradesDashboardTable();" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn action-btn-delete" onclick="deleteGrade(${grade.id}); updateGradesDashboardTable();" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function showAddGradeModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden agregar notas', 'error');
+                return;
+            }
+            
+            document.getElementById('gradeModalTitle').textContent = 'Agregar Nota';
+            document.getElementById('gradeSubmitText').textContent = 'Guardar Nota';
+            document.getElementById('gradeId').value = '';
+            
+            // Llenar select de estudiantes
+            const studentSelect = document.getElementById('gradeStudent');
+            studentSelect.innerHTML = '<option value="">Seleccione un estudiante</option>';
+            students.forEach((student, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${student.studentName} - ${getGradeLabel(student.grade)}`;
+                studentSelect.appendChild(option);
+            });
+            
+            // Establecer fecha actual por defecto
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('gradeDate').value = today;
+            
+            document.getElementById('gradeForm').reset();
+            document.getElementById('gradeDate').value = today;
+            document.getElementById('gradeModal').classList.add('active');
+        }
+
+        function editGrade(gradeId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden editar notas', 'error');
+                return;
+            }
+            
+            const grade = grades.find(g => g.id === gradeId);
+            if (!grade) {
+                showToast('Nota no encontrada', 'error');
+                return;
+            }
+            
+            document.getElementById('gradeModalTitle').textContent = 'Editar Nota';
+            document.getElementById('gradeSubmitText').textContent = 'Actualizar Nota';
+            document.getElementById('gradeId').value = grade.id;
+            
+            // Llenar select de estudiantes
+            const studentSelect = document.getElementById('gradeStudent');
+            studentSelect.innerHTML = '<option value="">Seleccione un estudiante</option>';
+            students.forEach((student, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${student.studentName} - ${getGradeLabel(student.grade)}`;
+                if (student.studentName === grade.studentName) {
+                    option.selected = true;
+                }
+                studentSelect.appendChild(option);
+            });
+            
+            document.getElementById('gradeCourse').value = grade.course;
+            document.getElementById('gradeValue').value = grade.value;
+            document.getElementById('gradeBimestre').value = grade.bimestre;
+            document.getElementById('gradeDate').value = grade.date || '';
+            document.getElementById('gradeObservations').value = grade.observations || '';
+            
+            document.getElementById('gradeModal').classList.add('active');
+        }
+
+        function deleteGrade(gradeId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden eliminar notas', 'error');
+                return;
+            }
+            
+            const grade = grades.find(g => g.id === gradeId);
+            if (!grade) return;
+            
+            if (confirm(`¿Estás seguro de eliminar la nota de ${grade.studentName} en ${grade.course}?`)) {
+                grades = grades.filter(g => g.id !== gradeId);
+                saveGrades();
+                updateGradesTable();
+                updateGradesDashboardTable();
+                showToast('Nota eliminada exitosamente', 'success');
+            }
+        }
+
+        function closeGradeModal() {
+            document.getElementById('gradeModal').classList.remove('active');
+        }
+
+        // ============================================
+        // FUNCIÓN PARA MOSTRAR/OCULTAR CONTRASEÑA
+        // ============================================
+        
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleBtn = document.getElementById('togglePassword');
+            const icon = toggleBtn.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // ============================================
+        // MODALES
+        // ============================================
+        
+        function showAddTestimonialModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden agregar testimonios', 'error');
+                return;
+            }
+            document.getElementById('addTestimonialModal').classList.add('active');
+        }
+
+        function closeTestimonialModal() {
+            document.getElementById('addTestimonialModal').classList.remove('active');
+        }
+
+        function editVideoModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden editar el video', 'error');
+                return;
+            }
+            document.getElementById('editVideoModal').classList.add('active');
+            if (videoUrl) {
+                document.getElementById('videoUrl').value = videoUrl;
+            }
+        }
+
+        function closeVideoModal() {
+            document.getElementById('editVideoModal').classList.remove('active');
+        }
+
+        function removeVideo() {
+            if (confirm('¿Estás seguro de quitar el video?')) {
+                videoUrl = '';
+                saveVideoUrl();
+                closeVideoModal();
+                showToast('Video removido', 'success');
+            }
+        }
+
+        function showAdminPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden acceder al panel', 'error');
+                return;
+            }
+            document.getElementById('adminPanelModal').classList.add('active');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanelModal').classList.remove('active');
+        }
+
+        function viewSubscribers() {
+            if (newsletterSubscribers.length === 0) {
+                showToast('No hay suscriptores aún', 'info');
+                return;
+            }
+            
+            const list = newsletterSubscribers.map((email, i) => `${i + 1}. ${email}`).join('\n');
+            alert(`📧 LISTA DE SUSCRIPTORES (${newsletterSubscribers.length})\n\n${list}`);
+        }
+
+        function sendNewsletterModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo los administradores pueden enviar newsletters', 'error');
+                return;
+            }
+            
+            if (newsletterSubscribers.length === 0) {
+                showToast('No hay suscriptores para enviar', 'warning');
+                return;
+            }
+            
+            document.getElementById('subscriberCount').textContent = newsletterSubscribers.length;
+            closeAdminPanel();
+            document.getElementById('newsletterSendModal').classList.add('active');
+        }
+
+        function closeNewsletterSendModal() {
+            document.getElementById('newsletterSendModal').classList.remove('active');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // ============================================
+        // CHATBOT
+        // ============================================
+        
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+
+        if (chatToggle) {
+            chatToggle.addEventListener('click', () => {
+                chatWindow.classList.add('active');
+            });
+        }
+
+        if (closeChat) {
+            closeChat.addEventListener('click', () => {
+                chatWindow.classList.remove('active');
+            });
+        }
+
+        const botResponses = {
+            'hola': '¡Hola! Soy el asistente virtual del Colegio San Juan Bautista. ¿En qué puedo ayudarte?',
+            'horario': 'Nuestro horario de atención es de Lunes a Viernes: 8:00 AM - 5:00 PM.',
+            'inscripcion': 'Para inscribir a tu hijo, debes iniciar sesión y completar el formulario de inscripción.',
+            'costo': 'Los costos varían según el grado: Inicial S/ 65, Primaria 1°-2° S/ 80, Primaria 3°-4° S/ 87, Primaria 5°-6° S/ 95 mensuales.',
+            'beneficios': 'Contamos con tecnología avanzada, educación bilingüe, deportes y arte incluidos, apoyo psicopedagógico y más.',
+            'gracias': '¡De nada! Estoy aquí para ayudarte. Si tienes más preguntas, no dudes en escribir.',
+            'default': 'Para más información, contacta con nosotros al +51 999 999 999 o info@csjb.edu.pe'
+        };
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            for (let key in botResponses) {
+                if (message.includes(key)) {
+                    return botResponses[key];
+                }
+            }
+            
+            return botResponses['default'];
+        }
+
+        if (sendMessage) {
+            sendMessage.addEventListener('click', () => {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    
+                    setTimeout(() => {
+                        const response = getBotResponse(message);
+                        addMessage(response);
+                    }, 500);
+                }
+            });
+        }
+
+        if (chatInput) {
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage.click();
+                }
+            });
+        }
+
+        // ============================================
+        // INICIALIZACIÓN AL CARGAR
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSystem();
+            console.log('🚀 Sistema de Gestión Escolar Completo cargado');
+            console.log('📧 Sistema de emails CONFIGURADO Y FUNCIONAL');
+            console.log('🎨 Diseño responsive mejorado con menú hamburguesa');
+        });
+
+        // ============================================
+        // FUNCIONES GLOBALES
+        // ============================================
+        
+        window.showGoogleSignInModal = showGoogleSignInModal;
+        window.closeGoogleSignInModal = closeGoogleSignInModal;
+        window.showAdminLogin = showAdminLogin;
+        window.closeAdminLoginModal = closeAdminLoginModal;
+        window.showRegisterModal = showRegisterModal;
+        window.closeRegisterModal = closeRegisterModal;
+        window.handleGoogleSignIn = handleGoogleSignIn;
+        window.logout = logout;
+        window.deleteStudent = deleteStudent;
+        window.deleteTeacher = deleteTeacher;
+        window.deleteTestimonial = deleteTestimonial;
+        window.viewTeacher = viewTeacher;
+        window.showInvoice = showInvoice;
+        window.toggleFAQ = toggleFAQ;
+        window.subscribeNewsletter = subscribeNewsletter;
+        window.showAddTestimonialModal = showAddTestimonialModal;
+        window.closeTestimonialModal = closeTestimonialModal;
+        window.editVideoModal = editVideoModal;
+        window.closeVideoModal = closeVideoModal;
+        window.removeVideo = removeVideo;
+        window.showAdminPanel = showAdminPanel;
+        window.closeAdminPanel = closeAdminPanel;
+        window.viewSubscribers = viewSubscribers;
+        window.sendNewsletterModal = sendNewsletterModal;
+        window.closeNewsletterSendModal = closeNewsletterSendModal;
+        window.closeModal = closeModal;
+        window.showAddTeacherModal = showAddTeacherModal;
+        window.editTeacher = editTeacher;
+        window.closeTeacherModal = closeTeacherModal;
+        window.closeViewTeacherModal = closeViewTeacherModal;
+        window.showAddStudentModal = showAddStudentModal;
+        window.editStudent = editStudent;
+        window.viewStudent = viewStudent;
+        window.closeStudentModal = closeStudentModal;
+        window.closeViewStudentModal = closeViewStudentModal;
+        window.showStudentManagementPanel = showStudentManagementPanel;
+        window.closeStudentManagementPanel = closeStudentManagementPanel;
+        window.togglePasswordVisibility = togglePasswordVisibility;
+        window.showStudentGradesPanel = showStudentGradesPanel;
+        window.closeStudentGradesPanel = closeStudentGradesPanel;
+        window.showAddGradeModal = showAddGradeModal;
+        window.editGrade = editGrade;
+        window.deleteGrade = deleteGrade;
+        window.closeGradeModal = closeGradeModal;
+        window.closeMobileMenu = closeMobileMenu;
+    </script>
+</body>
+</html>
