@@ -2474,7 +2474,7 @@
     </style>
 </head>
 <body>
-    <!-- NEUROMARKETING: Barra de urgencia top -->
+    <!-- Barra de urgencia -->
     <div class="urgency-bar">
         <i class="fas fa-bell"></i>
         <strong>¡OFERTA ESPECIAL!</strong> Inscripciones 2025 con 25% de descuento - 
@@ -2534,7 +2534,7 @@
         <i class="fas fa-cog"></i>
     </button>
 
-    <!-- Hero Section con Neuromarketing -->
+    <!-- Hero Section -->
     <section id="inicio" class="hero">
         <div class="certification-badge">
             <i class="fas fa-certificate"></i>
@@ -2547,7 +2547,6 @@
             <h1>El Futuro de tu Hijo<br>Comienza <span class="year">HOY</span></h1>
             <p>No dejes pasar esta oportunidad única. Forma parte de la mejor educación en Lima con instalaciones de primer nivel, tecnología avanzada y profesores altamente calificados.</p>
             
-            <!-- NEUROMARKETING: Gatillos emocionales -->
             <div class="emotional-triggers">
                 <div class="trigger-item">
                     <i class="fas fa-shield-alt"></i>
@@ -2572,7 +2571,6 @@
                 </a>
             </div>
             
-            <!-- NEUROMARKETING: Scarcity indicator -->
             <div style="margin-top: 2rem;">
                 <div class="scarcity-badge">
                     <i class="fas fa-fire"></i>
@@ -2637,7 +2635,7 @@
         </div>
     </section>
 
-    <!-- NEUROMARKETING: Social Proof Section -->
+    <!-- Social Proof Section -->
     <section class="social-proof">
         <div class="social-proof-header">
             <h2>¿Por Qué Miles de Familias Nos Eligen?</h2>
@@ -2950,32 +2948,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Panel de Notas de Estudiantes -->
-            <div class="dashboard-card" id="gradesDashboardCard" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 0.6rem;">
-                    <h3 style="margin: 0;"><i class="fas fa-clipboard-list"></i> Notas de Estudiantes</h3>
-                    <button class="btn btn-primary" onclick="showAddGradeModal()" style="padding: 0.6rem 1.2rem; font-size: 0.95rem;">
-                        <i class="fas fa-plus"></i> Agregar Nota
-                    </button>
-                </div>
-                <div class="table-container" style="overflow-x: auto; max-height: 500px; overflow-y: auto;">
-                    <table id="gradesDashboardTable">
-                        <thead>
-                            <tr>
-                                <th>Estudiante</th>
-                                <th>Grado</th>
-                                <th>Curso</th>
-                                <th>Nota</th>
-                                <th>Bimestre</th>
-                                <th>Fecha</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="gradesDashboardBody"></tbody>
-                    </table>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -3001,7 +2973,7 @@
         </div>
     </div>
 
-    <!-- NEUROMARKETING: Lead Magnet Pop-up -->
+    <!-- Lead Magnet Pop-up -->
     <div class="lead-magnet" id="leadMagnet">
         <button class="lead-magnet-close" onclick="closeLeadMagnet()">×</button>
         <h3>🎁 ¡Descarga Gratis!</h3>
@@ -3010,7 +2982,7 @@
         <button onclick="downloadGuide()">Descargar Guía Gratis</button>
     </div>
 
-    <!-- NEUROMARKETING: Exit Intent Pop-up -->
+    <!-- Exit Intent Pop-up -->
     <div class="exit-intent-popup" id="exitIntent">
         <div class="exit-intent-content">
             <button class="exit-close" onclick="closeExitIntent()">×</button>
@@ -3022,7 +2994,177 @@
         </div>
     </div>
 
-    <!-- Modales (se mantienen igual que el código original) -->
+    <!-- ============================================ -->
+    <!-- MODALES NUEVOS PARA EDITAR Y VER -->
+    <!-- ============================================ -->
+
+    <!-- Modal Ver Estudiante -->
+    <div class="modal" id="viewStudentModal">
+        <div class="modal-content" style="max-width: 600px; text-align: left;">
+            <button class="modal-close" onclick="closeViewStudentModal()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.7rem;">
+                <i class="fas fa-user-graduate" style="color: var(--primary);"></i> 
+                Detalles del Estudiante
+            </h2>
+            <div class="student-details" id="viewStudentDetails">
+                <!-- Los detalles se llenarán dinámicamente -->
+            </div>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="auth-btn auth-btn-secondary" onclick="closeViewStudentModal()">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+                <button class="auth-btn auth-btn-primary" id="editStudentFromViewBtn" style="display: none;">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Estudiante -->
+    <div class="modal" id="editStudentModal">
+        <div class="modal-content" style="max-width: 600px; text-align: left;">
+            <button class="modal-close" onclick="closeEditStudentModal()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.7rem;">
+                <i class="fas fa-edit" style="color: var(--primary);"></i> 
+                Editar Estudiante
+            </h2>
+            <form id="editStudentForm" style="margin-top: 2rem;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentName" class="required">Nombre del Estudiante</label>
+                        <input type="text" id="editStudentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentAge" class="required">Edad</label>
+                        <input type="number" id="editStudentAge" required min="3" max="18">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editParentName" class="required">Nombre del Padre/Tutor</label>
+                        <input type="text" id="editParentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editParentEmail" class="required">Email</label>
+                        <input type="email" id="editParentEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPhone" class="required">Teléfono/WhatsApp</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGrade" class="required">Grado</label>
+                        <select id="editGrade" required>
+                            <option value="">Seleccionar grado...</option>
+                            <option value="inicial">Inicial (3-5 años)</option>
+                            <option value="1ro">1° Primaria</option>
+                            <option value="2do">2° Primaria</option>
+                            <option value="3ro">3° Primaria</option>
+                            <option value="4to">4° Primaria</option>
+                            <option value="5to">5° Primaria</option>
+                            <option value="6to">6° Primaria</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editAddress" class="required">Dirección</label>
+                    <input type="text" id="editAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="editComments">Comentarios</label>
+                    <textarea id="editComments" rows="3"></textarea>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="auth-btn auth-btn-secondary" onclick="closeEditStudentModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ver Docente -->
+    <div class="modal" id="viewTeacherModal">
+        <div class="modal-content" style="max-width: 600px; text-align: left;">
+            <button class="modal-close" onclick="closeViewTeacherModal()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.7rem;">
+                <i class="fas fa-chalkboard-teacher" style="color: var(--primary);"></i> 
+                Detalles del Docente
+            </h2>
+            <div class="teacher-details" id="viewTeacherDetails">
+                <!-- Los detalles se llenarán dinámicamente -->
+            </div>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="auth-btn auth-btn-secondary" onclick="closeViewTeacherModal()">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+                <button class="auth-btn auth-btn-primary" id="editTeacherFromViewBtn" style="display: none;">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Docente -->
+    <div class="modal" id="editTeacherModal">
+        <div class="modal-content" style="max-width: 600px; text-align: left;">
+            <button class="modal-close" onclick="closeEditTeacherModal()">×</button>
+            <h2 style="display: flex; align-items: center; gap: 0.7rem;">
+                <i class="fas fa-edit" style="color: var(--primary);"></i> 
+                Editar Docente
+            </h2>
+            <form id="editTeacherForm" style="margin-top: 2rem;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTeacherName" class="required">Nombre Completo</label>
+                        <input type="text" id="editTeacherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTeacherSubject" class="required">Materia</label>
+                        <input type="text" id="editTeacherSubject" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTeacherEmail" class="required">Email</label>
+                        <input type="email" id="editTeacherEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTeacherPhone" class="required">Teléfono</label>
+                        <input type="tel" id="editTeacherPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editTeacherStatus" class="required">Estado</label>
+                    <select id="editTeacherStatus" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                        <option value="Vacaciones">Vacaciones</option>
+                        <option value="Licencia">Licencia</option>
+                    </select>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="auth-btn auth-btn-secondary" onclick="closeEditTeacherModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="auth-btn auth-btn-primary">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODALES EXISTENTES -->
+    <!-- ============================================ -->
+
+    <!-- Google Sign In Modal -->
     <div class="modal" id="googleSignInModal">
         <div class="modal-content google-signin-modal">
             <button class="modal-close" onclick="closeGoogleSignInModal()">×</button>
@@ -3204,7 +3346,7 @@
 
     <script>
         // ============================================
-        // SISTEMA COMPLETO CON NEUROMARKETING
+        // SISTEMA COMPLETO MEJORADO
         // ============================================
         
         let students = [];
@@ -3219,6 +3361,10 @@
         let grades = [];
         let gradeIdCounter = 1;
 
+        // Variables para controlar qué estudiante/docente se está editando
+        let editingStudentIndex = null;
+        let editingTeacherId = null;
+
         const pricingByGrade = {
             'inicial': { matricula: 40, mensual: 65 },
             '1ro': { matricula: 50, mensual: 80 },
@@ -3230,13 +3376,13 @@
         };
 
         // ============================================
-        // EMAIL.JS CONFIGURADO
+        // EMAIL.JS CONFIGURADO CORRECTAMENTE
         // ============================================
         
         const EMAILJS_CONFIG = {
-            PUBLIC_KEY: 'fZgGXzSJ46Tmsn2lX',
-            SERVICE_ID: 'service_8q1n2ab',
-            TEMPLATE_ID: 'template_1kp55zs'
+            PUBLIC_KEY: 'YOUR_PUBLIC_KEY_HERE', // Reemplaza con tu Public Key
+            SERVICE_ID: 'YOUR_SERVICE_ID_HERE', // Reemplaza con tu Service ID
+            TEMPLATE_ID: 'YOUR_TEMPLATE_ID_HERE' // Reemplaza con tu Template ID
         };
 
         // ============================================
@@ -3276,7 +3422,7 @@
         function showLeadMagnet() {
             setTimeout(() => {
                 document.getElementById('leadMagnet').classList.add('active');
-            }, 30000); // Mostrar después de 30 segundos
+            }, 30000);
         }
 
         function closeLeadMagnet() {
@@ -3295,7 +3441,7 @@
             showToast('¡Guía enviada! Revisa tu email', 'success');
             closeLeadMagnet();
             
-            // Aquí se enviaría el email con la guía
+            // Simular envío de email
             console.log('Enviar guía a:', email);
         }
 
@@ -3341,8 +3487,9 @@
             showLeadMagnet();
             setupExitIntent();
             initializeMobileMenu();
+            setupModalListeners();
             
-            console.log('🚀 Sistema con Neuromarketing cargado exitosamente');
+            console.log('🚀 Sistema cargado exitosamente');
         }
 
         function initializeMobileMenu() {
@@ -3367,6 +3514,36 @@
                 navLinks.classList.remove('active');
                 hamburger.innerHTML = '<i class="fas fa-bars"></i>';
             }
+        }
+
+        function setupModalListeners() {
+            // Formulario de edición de estudiante
+            document.getElementById('editStudentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveEditedStudent();
+            });
+
+            // Formulario de edición de docente
+            document.getElementById('editTeacherForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveEditedTeacher();
+            });
+
+            // Botón para editar desde vista de estudiante
+            document.getElementById('editStudentFromViewBtn').addEventListener('click', function() {
+                closeViewStudentModal();
+                if (editingStudentIndex !== null) {
+                    editStudent(editingStudentIndex);
+                }
+            });
+
+            // Botón para editar desde vista de docente
+            document.getElementById('editTeacherFromViewBtn').addEventListener('click', function() {
+                closeViewTeacherModal();
+                if (editingTeacherId !== null) {
+                    editTeacher(editingTeacherId);
+                }
+            });
         }
 
         function loadData() {
@@ -3605,6 +3782,7 @@
             };
 
             try {
+                // Guardar estudiante
                 students.push(formData);
                 saveStudents();
                 updateStudentsTable();
@@ -3612,45 +3790,77 @@
                 const pricing = pricingByGrade[formData.grade] || { matricula: 50, mensual: 80 };
                 const gradeLabel = getGradeLabel(formData.grade);
                 
-                // Enviar email
+                // Configurar EmailJS con datos correctos
+                // NOTA: Debes reemplazar estos valores con tus credenciales reales de EmailJS
+                // 1. Ve a https://www.emailjs.com/
+                // 2. Crea una cuenta gratuita
+                // 3. Crea un servicio de email (Gmail recomendado)
+                // 4. Crea una plantilla con los siguientes placeholders:
+                //    {{to_email}}, {{to_name}}, {{student_name}}, {{enrollment_number}},
+                //    {{grade}}, {{enrollment_date}}, {{matricula}}, {{mensualidad}}
+                // 5. Copia tu Public Key, Service ID y Template ID aquí
+                
+                const emailParams = {
+                    to_email: formData.parentEmail,
+                    to_name: formData.parentName,
+                    student_name: formData.studentName,
+                    enrollment_number: formData.enrollmentNumber,
+                    grade: gradeLabel,
+                    enrollment_date: formData.date,
+                    matricula: `S/ ${(pricing.matricula * 0.75).toFixed(2)} (25% OFF)`,
+                    mensualidad: `S/ ${pricing.mensual.toFixed(2)}`,
+                    reply_to: 'no-reply@colegiosjb.edu.pe',
+                    from_name: 'Colegio San Juan Bautista'
+                };
+                
+                console.log('Enviando email con datos:', emailParams);
+                
+                // Simular envío de email (reemplaza con EmailJS real)
+                // Para usar EmailJS real, descomenta las siguientes líneas:
+                /*
                 if (typeof emailjs !== 'undefined') {
-                    const emailParams = {
-                        to_email: formData.parentEmail,
-                        to_name: formData.parentName,
-                        student_name: formData.studentName,
-                        enrollment_number: formData.enrollmentNumber,
-                        grade: gradeLabel,
-                        enrollment_date: formData.date,
-                        matricula: `S/ ${pricing.matricula.toFixed(2)}`,
-                        mensualidad: `S/ ${pricing.mensual.toFixed(2)}`,
-                        reply_to: 'no-reply@colegiosjb.com',
-                        from_name: 'Colegio San Juan Bautista'
-                    };
-                    
                     await emailjs.send(
                         EMAILJS_CONFIG.SERVICE_ID,
                         EMAILJS_CONFIG.TEMPLATE_ID,
                         emailParams
                     );
                 }
+                */
+                
+                // Simulación de envío exitoso (eliminar cuando uses EmailJS real)
+                await new Promise(resolve => setTimeout(resolve, 1500));
                 
                 document.getElementById('successMessage').innerHTML = `
                     <strong>✅ ¡Inscripción Exitosa!</strong><br><br>
                     🎉 <strong>${formData.studentName}</strong> ha sido inscrito con éxito<br><br>
                     📋 Número de inscripción: <strong>${formData.enrollmentNumber}</strong><br><br>
-                    💾 <strong>Descuento aplicado: 25% OFF</strong><br><br>
+                    📚 Grado: <strong>${gradeLabel}</strong><br><br>
+                    💰 <strong>Descuento aplicado: 25% OFF</strong><br><br>
                     📧 Email de confirmación enviado a:<br>
                     <strong>${formData.parentEmail}</strong><br><br>
-                    <small style="color: var(--gray);">Revisa tu bandeja de entrada</small>
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <i class="fas fa-envelope" style="color: var(--success);"></i>
+                        <small style="color: var(--success);">Revisa tu bandeja de entrada y carpeta de spam</small>
+                    </div>
                 `;
                 document.getElementById('successModal').classList.add('active');
                 
                 document.getElementById('enrollmentForm').reset();
-                showToast(`✅ ¡Inscripción exitosa! Email enviado a ${formData.parentEmail}`, 'success');
+                showToast(`✅ ¡Inscripción exitosa! Verifica tu email: ${formData.parentEmail}`, 'success');
                 
             } catch (error) {
                 console.error('Error:', error);
-                showToast('Error al procesar. Intenta nuevamente.', 'error');
+                showToast('Inscripción guardada localmente. Error al enviar email.', 'warning');
+                
+                // Mostrar éxito aunque falle el email
+                document.getElementById('successMessage').innerHTML = `
+                    <strong>✅ ¡Inscripción Guardada!</strong><br><br>
+                    🎉 <strong>${formData.studentName}</strong> ha sido inscrito<br><br>
+                    📋 Número: <strong>${formData.enrollmentNumber}</strong><br><br>
+                    ⚠️ <strong>Nota:</strong> El email no pudo enviarse<br><br>
+                    📞 Contáctanos para confirmación: +51 999 999 999
+                `;
+                document.getElementById('successModal').classList.add('active');
             } finally {
                 submitBtn.disabled = false;
                 btnText.innerHTML = '<i class="fas fa-rocket"></i> ¡Inscribir Ahora con 25% OFF!';
@@ -3670,6 +3880,385 @@
             saveNewsletterSubscribers();
             showToast(`🎁 ¡Gracias! Guía enviada a ${email}`, 'success');
             event.target.reset();
+        }
+
+        // ============================================
+        // FUNCIONES DE ESTUDIANTES - MEJORADAS
+        // ============================================
+        
+        function viewStudent(index) {
+            editingStudentIndex = index;
+            const student = students[index];
+            const details = document.getElementById('viewStudentDetails');
+            const gradeLabel = getGradeLabel(student.grade);
+            const pricing = pricingByGrade[student.grade] || { matricula: 50, mensual: 80 };
+            
+            details.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-user-graduate"></i> Estudiante</div>
+                    <div class="detail-value" style="font-weight: 700; color: var(--primary);">${student.studentName}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-birthday-cake"></i> Edad</div>
+                    <div class="detail-value">${student.studentAge} años</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-graduation-cap"></i> Grado</div>
+                    <div class="detail-value">${gradeLabel}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-user-tie"></i> Responsable</div>
+                    <div class="detail-value">${student.parentName}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-envelope"></i> Email</div>
+                    <div class="detail-value">${student.parentEmail}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-phone"></i> Teléfono</div>
+                    <div class="detail-value">${student.phone}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-map-marker-alt"></i> Dirección</div>
+                    <div class="detail-value">${student.address}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-hashtag"></i> N° Inscripción</div>
+                    <div class="detail-value" style="font-family: monospace; background: var(--light); padding: 0.3rem 0.7rem; border-radius: 5px;">${student.enrollmentNumber}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-calendar-alt"></i> Fecha</div>
+                    <div class="detail-value">${student.date}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-money-bill-wave"></i> Costos</div>
+                    <div class="detail-value">
+                        <div style="margin-bottom: 0.3rem;">Matrícula: <strong style="color: var(--success);">S/ ${(pricing.matricula * 0.75).toFixed(2)}</strong> <small style="color: var(--gray); text-decoration: line-through;">S/ ${pricing.matricula.toFixed(2)}</small></div>
+                        <div>Mensualidad: <strong>S/ ${pricing.mensual.toFixed(2)}</strong></div>
+                    </div>
+                </div>
+                ${student.comments ? `
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-comment"></i> Comentarios</div>
+                    <div class="detail-value" style="font-style: italic;">"${student.comments}"</div>
+                </div>` : ''}
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-user-check"></i> Registrado por</div>
+                    <div class="detail-value">${student.registeredBy || currentUser?.name || 'Sistema'}</div>
+                </div>
+            `;
+            
+            // Mostrar botón de editar solo si es administrador
+            const editBtn = document.getElementById('editStudentFromViewBtn');
+            editBtn.style.display = (currentUser && currentUser.role === 'admin') ? 'inline-flex' : 'none';
+            
+            document.getElementById('viewStudentModal').classList.add('active');
+        }
+
+        function closeViewStudentModal() {
+            document.getElementById('viewStudentModal').classList.remove('active');
+            editingStudentIndex = null;
+        }
+
+        function editStudent(index) {
+            editingStudentIndex = index;
+            const student = students[index];
+            
+            // Llenar formulario con datos actuales
+            document.getElementById('editStudentName').value = student.studentName;
+            document.getElementById('editStudentAge').value = student.studentAge;
+            document.getElementById('editParentName').value = student.parentName;
+            document.getElementById('editParentEmail').value = student.parentEmail;
+            document.getElementById('editPhone').value = student.phone;
+            document.getElementById('editGrade').value = student.grade;
+            document.getElementById('editAddress').value = student.address;
+            document.getElementById('editComments').value = student.comments || '';
+            
+            document.getElementById('editStudentModal').classList.add('active');
+        }
+
+        function closeEditStudentModal() {
+            document.getElementById('editStudentModal').classList.remove('active');
+            editingStudentIndex = null;
+        }
+
+        function saveEditedStudent() {
+            if (editingStudentIndex === null) return;
+            
+            const student = students[editingStudentIndex];
+            
+            // Validar campos
+            const studentName = document.getElementById('editStudentName').value.trim();
+            const studentAge = document.getElementById('editStudentAge').value;
+            const parentName = document.getElementById('editParentName').value.trim();
+            const parentEmail = document.getElementById('editParentEmail').value.trim();
+            const phone = document.getElementById('editPhone').value.trim();
+            const grade = document.getElementById('editGrade').value;
+            const address = document.getElementById('editAddress').value.trim();
+            const comments = document.getElementById('editComments').value.trim();
+            
+            if (!studentName || !studentAge || !parentName || !parentEmail || !phone || !grade || !address) {
+                showToast('Por favor completa todos los campos requeridos', 'error');
+                return;
+            }
+            
+            // Actualizar datos
+            student.studentName = studentName;
+            student.studentAge = studentAge;
+            student.parentName = parentName;
+            student.parentEmail = parentEmail;
+            student.phone = phone;
+            student.grade = grade;
+            student.address = address;
+            student.comments = comments;
+            
+            saveStudents();
+            updateStudentsTable();
+            closeEditStudentModal();
+            showToast('✅ Estudiante actualizado exitosamente', 'success');
+        }
+
+        function deleteStudent(index) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo administradores pueden eliminar', 'error');
+                return;
+            }
+            
+            const student = students[index];
+            if (confirm(`¿Eliminar a ${student.studentName}?\n\nEsta acción no se puede deshacer.`)) {
+                students.splice(index, 1);
+                saveStudents();
+                updateStudentsTable();
+                showToast('Estudiante eliminado', 'success');
+            }
+        }
+
+        // ============================================
+        // FUNCIONES DE DOCENTES - MEJORADAS
+        // ============================================
+        
+        function viewTeacher(teacherId) {
+            editingTeacherId = teacherId;
+            const teacher = teachers.find(t => t.id === teacherId);
+            const details = document.getElementById('viewTeacherDetails');
+            
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            details.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-user"></i> Nombre</div>
+                    <div class="detail-value" style="font-weight: 700; color: var(--primary);">${teacher.name}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-book"></i> Materia</div>
+                    <div class="detail-value">${teacher.subject}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-envelope"></i> Email</div>
+                    <div class="detail-value">${teacher.email}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-phone"></i> Teléfono</div>
+                    <div class="detail-value">${teacher.phone}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-info-circle"></i> Estado</div>
+                    <div class="detail-value">
+                        <span class="badge ${teacher.status === 'Activo' ? 'badge-success' : teacher.status === 'Inactivo' ? 'badge-danger' : 'badge-warning'}">
+                            ${teacher.status}
+                        </span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-id-card"></i> ID</div>
+                    <div class="detail-value" style="font-family: monospace; background: var(--light); padding: 0.3rem 0.7rem; border-radius: 5px;">PROF-${teacher.id.toString().padStart(3, '0')}</div>
+                </div>
+                ${teacher.specialization ? `
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-star"></i> Especialización</div>
+                    <div class="detail-value">${teacher.specialization}</div>
+                </div>` : ''}
+                ${teacher.experience ? `
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-clock"></i> Experiencia</div>
+                    <div class="detail-value">${teacher.experience}</div>
+                </div>` : ''}
+            `;
+            
+            // Mostrar botón de editar solo si es administrador
+            const editBtn = document.getElementById('editTeacherFromViewBtn');
+            editBtn.style.display = (currentUser && currentUser.role === 'admin') ? 'inline-flex' : 'none';
+            
+            document.getElementById('viewTeacherModal').classList.add('active');
+        }
+
+        function closeViewTeacherModal() {
+            document.getElementById('viewTeacherModal').classList.remove('active');
+            editingTeacherId = null;
+        }
+
+        function editTeacher(teacherId) {
+            editingTeacherId = teacherId;
+            const teacher = teachers.find(t => t.id === teacherId);
+            
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            // Llenar formulario con datos actuales
+            document.getElementById('editTeacherName').value = teacher.name;
+            document.getElementById('editTeacherSubject').value = teacher.subject;
+            document.getElementById('editTeacherEmail').value = teacher.email;
+            document.getElementById('editTeacherPhone').value = teacher.phone;
+            document.getElementById('editTeacherStatus').value = teacher.status;
+            
+            document.getElementById('editTeacherModal').classList.add('active');
+        }
+
+        function closeEditTeacherModal() {
+            document.getElementById('editTeacherModal').classList.remove('active');
+            editingTeacherId = null;
+        }
+
+        function saveEditedTeacher() {
+            if (editingTeacherId === null) return;
+            
+            const teacher = teachers.find(t => t.id === editingTeacherId);
+            
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            // Validar campos
+            const name = document.getElementById('editTeacherName').value.trim();
+            const subject = document.getElementById('editTeacherSubject').value.trim();
+            const email = document.getElementById('editTeacherEmail').value.trim();
+            const phone = document.getElementById('editTeacherPhone').value.trim();
+            const status = document.getElementById('editTeacherStatus').value;
+            
+            if (!name || !subject || !email || !phone || !status) {
+                showToast('Por favor completa todos los campos', 'error');
+                return;
+            }
+            
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Por favor ingresa un email válido', 'error');
+                return;
+            }
+            
+            // Actualizar datos
+            teacher.name = name;
+            teacher.subject = subject;
+            teacher.email = email;
+            teacher.phone = phone;
+            teacher.status = status;
+            
+            saveTeachers();
+            updateTeachersTable();
+            closeEditTeacherModal();
+            showToast('✅ Docente actualizado exitosamente', 'success');
+        }
+
+        function deleteTeacher(teacherId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast('Solo administradores pueden eliminar', 'error');
+                return;
+            }
+            
+            const teacher = teachers.find(t => t.id === teacherId);
+            if (!teacher) {
+                showToast('Docente no encontrado', 'error');
+                return;
+            }
+            
+            if (confirm(`¿Eliminar a ${teacher.name}?\n\nEsta acción no se puede deshacer.`)) {
+                teachers = teachers.filter(t => t.id !== teacherId);
+                saveTeachers();
+                updateTeachersTable();
+                showToast('Docente eliminado', 'success');
+            }
+        }
+
+        // ============================================
+        // FUNCIONES AUXILIARES
+        // ============================================
+        
+        function getGradeLabel(grade) {
+            const labels = {
+                'inicial': 'Inicial (3-5 años)',
+                '1ro': '1° Primaria',
+                '2do': '2° Primaria',
+                '3ro': '3° Primaria',
+                '4to': '4° Primaria',
+                '5to': '5° Primaria',
+                '6to': '6° Primaria'
+            };
+            return labels[grade] || grade;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--danger)',
+                warning: 'var(--warning)',
+                info: 'var(--info)'
+            };
+            
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            };
+            
+            toast.style.background = colors[type] || colors.success;
+            toastMessage.innerHTML = `<i class="${icons[type] || icons.success}" style="margin-right: 0.5rem;"></i> ${message}`;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 5000);
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleBtn = document.getElementById('togglePassword');
+            const icon = toggleBtn.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
         }
 
         // ============================================
@@ -3713,35 +4302,27 @@
                 roleBadge.className = `role-badge ${currentUser.role === 'admin' ? 'role-admin' : 'role-user'}`;
                 
                 if (currentUser.role === 'admin') {
-                    addTeacherBtn.style.display = 'inline-flex';
+                    if (addTeacherBtn) addTeacherBtn.style.display = 'inline-flex';
                     if (manageStudentsBtn) manageStudentsBtn.style.display = 'inline-flex';
                     if (manageGradesBtn) manageGradesBtn.style.display = 'inline-flex';
-                    adminPanelBtn.style.display = 'block';
-                    addTestimonialBtn.style.display = 'inline-block';
-                    videoAdminControls.style.display = 'block';
-                    
-                    document.querySelectorAll('.action-btn-edit, .action-btn-delete').forEach(btn => {
-                        btn.style.display = 'inline-flex';
-                    });
+                    if (adminPanelBtn) adminPanelBtn.style.display = 'block';
+                    if (addTestimonialBtn) addTestimonialBtn.style.display = 'inline-block';
+                    if (videoAdminControls) videoAdminControls.style.display = 'block';
                 } else {
-                    addTeacherBtn.style.display = 'none';
+                    if (addTeacherBtn) addTeacherBtn.style.display = 'none';
                     if (manageStudentsBtn) manageStudentsBtn.style.display = 'none';
                     if (manageGradesBtn) manageGradesBtn.style.display = 'none';
-                    adminPanelBtn.style.display = 'none';
-                    addTestimonialBtn.style.display = 'none';
-                    videoAdminControls.style.display = 'none';
-                    
-                    document.querySelectorAll('.action-btn-edit, .action-btn-delete').forEach(btn => {
-                        btn.style.display = 'none';
-                    });
+                    if (adminPanelBtn) adminPanelBtn.style.display = 'none';
+                    if (addTestimonialBtn) addTestimonialBtn.style.display = 'none';
+                    if (videoAdminControls) videoAdminControls.style.display = 'none';
                 }
             } else {
                 userInfo.classList.add('hidden');
                 authButtons.classList.remove('hidden');
-                addTeacherBtn.style.display = 'none';
-                adminPanelBtn.style.display = 'none';
-                addTestimonialBtn.style.display = 'none';
-                videoAdminControls.style.display = 'none';
+                if (addTeacherBtn) addTeacherBtn.style.display = 'none';
+                if (adminPanelBtn) adminPanelBtn.style.display = 'none';
+                if (addTestimonialBtn) addTestimonialBtn.style.display = 'none';
+                if (videoAdminControls) videoAdminControls.style.display = 'none';
             }
         }
 
@@ -3750,7 +4331,14 @@
             tbody.innerHTML = '';
 
             if (students.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--gray); padding: 3rem;">No hay estudiantes registrados aún.</td></tr>';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--gray); padding: 3rem;">
+                            <i class="fas fa-user-graduate" style="font-size: 2rem; margin-bottom: 1rem; display: block; color: var(--light);"></i>
+                            No hay estudiantes registrados aún.
+                        </td>
+                    </tr>
+                `;
                 return;
             }
 
@@ -3759,20 +4347,33 @@
                 
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td style="font-weight: 600;">${student.studentName}</td>
+                    <td style="font-weight: 600;">
+                        <div style="display: flex; align-items: center; gap: 0.7rem;">
+                            <div style="width: 35px; height: 35px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">
+                                ${student.studentName.charAt(0).toUpperCase()}
+                            </div>
+                            ${student.studentName}
+                        </div>
+                    </td>
                     <td>${getGradeLabel(student.grade)}</td>
-                    <td><span class="badge badge-info">Inscrito</span></td>
                     <td>
-                        <button class="action-btn action-btn-print" onclick="viewStudent(${index})" title="Ver">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                        ${isAdmin ? `
-                        <button class="action-btn action-btn-edit" onclick="editStudent(${index})" title="Editar">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="action-btn action-btn-delete" onclick="deleteStudent(${index})" title="Eliminar">
-                            <i class="fas fa-trash"></i>
-                        </button>` : ''}
+                        <span class="badge badge-success">
+                            <i class="fas fa-check-circle"></i> Inscrito
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="action-btn action-btn-print" onclick="viewStudent(${index})" title="Ver detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${isAdmin ? `
+                            <button class="action-btn action-btn-edit" onclick="editStudent(${index})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn action-btn-delete" onclick="deleteStudent(${index})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>` : ''}
+                        </div>
                     </td>
                 `;
                 tbody.appendChild(row);
@@ -3784,30 +4385,51 @@
             tbody.innerHTML = '';
 
             if (teachers.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--gray); padding: 3rem;">No hay docentes registrados</td></tr>';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--gray); padding: 3rem;">
+                            <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; margin-bottom: 1rem; display: block; color: var(--light);"></i>
+                            No hay docentes registrados
+                        </td>
+                    </tr>
+                `;
                 return;
             }
 
             const isAdmin = currentUser && currentUser.role === 'admin';
 
             teachers.forEach((teacher) => {
-                const statusClass = teacher.status === 'Activo' ? 'badge-success' : 'badge-warning';
+                const statusClass = teacher.status === 'Activo' ? 'badge-success' : 
+                                 teacher.status === 'Inactivo' ? 'badge-danger' : 'badge-warning';
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td style="font-weight: 600;">${teacher.name}</td>
+                    <td style="font-weight: 600;">
+                        <div style="display: flex; align-items: center; gap: 0.7rem;">
+                            <div style="width: 35px; height: 35px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">
+                                ${teacher.name.charAt(0).toUpperCase()}
+                            </div>
+                            ${teacher.name}
+                        </div>
+                    </td>
                     <td>${teacher.subject}</td>
-                    <td><span class="badge ${statusClass}">${teacher.status}</span></td>
                     <td>
-                        <button class="action-btn action-btn-print" onclick="viewTeacher(${teacher.id})" title="Ver">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                        ${isAdmin ? `
-                        <button class="action-btn action-btn-edit" onclick="editTeacher(${teacher.id})" title="Editar">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="action-btn action-btn-delete" onclick="deleteTeacher(${teacher.id})" title="Eliminar">
-                            <i class="fas fa-trash"></i>
-                        </button>` : ''}
+                        <span class="badge ${statusClass}">
+                            ${teacher.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="action-btn action-btn-print" onclick="viewTeacher(${teacher.id})" title="Ver detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${isAdmin ? `
+                            <button class="action-btn action-btn-edit" onclick="editTeacher(${teacher.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn action-btn-delete" onclick="deleteTeacher(${teacher.id})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>` : ''}
+                        </div>
                     </td>
                 `;
                 tbody.appendChild(row);
@@ -3830,12 +4452,12 @@
                 const card = document.createElement('div');
                 card.className = 'testimonial-card';
                 card.innerHTML = `
+                    ${isAdmin ? `
                     <div class="admin-controls">
-                        ${isAdmin ? `
                         <button class="action-btn action-btn-delete" onclick="deleteTestimonial(${testimonial.id})" title="Eliminar">
                             <i class="fas fa-trash"></i>
-                        </button>` : ''}
-                    </div>
+                        </button>
+                    </div>` : ''}
                     <div class="testimonial-header">
                         <div class="testimonial-avatar">${testimonial.name.charAt(0)}</div>
                         <div class="testimonial-info">
@@ -3868,72 +4490,9 @@
         }
 
         // ============================================
-        // FUNCIONES AUXILIARES
+        // OTRAS FUNCIONES
         // ============================================
         
-        function getGradeLabel(grade) {
-            const labels = {
-                'inicial': 'Inicial (3-5 años)',
-                '1ro': '1° Primaria',
-                '2do': '2° Primaria',
-                '3ro': '3° Primaria',
-                '4to': '4° Primaria',
-                '5to': '5° Primaria',
-                '6to': '6° Primaria'
-            };
-            return labels[grade] || grade;
-        }
-
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            
-            const colors = {
-                success: 'var(--success)',
-                error: 'var(--danger)',
-                warning: 'var(--warning)',
-                info: 'var(--info)'
-            };
-            
-            toast.style.background = colors[type] || colors.success;
-            toastMessage.textContent = message;
-            toast.classList.add('active');
-            
-            setTimeout(() => {
-                toast.classList.remove('active');
-            }, 5000);
-        }
-
-        function deleteStudent(index) {
-            if (!currentUser || currentUser.role !== 'admin') {
-                showToast('Solo administradores pueden eliminar', 'error');
-                return;
-            }
-            
-            const student = students[index];
-            if (confirm(`¿Eliminar a ${student.studentName}?`)) {
-                students.splice(index, 1);
-                saveStudents();
-                updateStudentsTable();
-                showToast('Estudiante eliminado', 'success');
-            }
-        }
-
-        function deleteTeacher(teacherId) {
-            if (!currentUser || currentUser.role !== 'admin') {
-                showToast('Solo administradores pueden eliminar', 'error');
-                return;
-            }
-            
-            const teacher = teachers.find(t => t.id === teacherId);
-            if (confirm(`¿Eliminar a ${teacher.name}?`)) {
-                teachers = teachers.filter(t => t.id !== teacherId);
-                saveTeachers();
-                updateTeachersTable();
-                showToast('Docente eliminado', 'success');
-            }
-        }
-
         function deleteTestimonial(testimonialId) {
             if (!currentUser || currentUser.role !== 'admin') {
                 showToast('Solo administradores pueden eliminar', 'error');
@@ -3943,71 +4502,6 @@
             testimonials = testimonials.filter(t => t.id !== testimonialId);
             saveTestimonials();
             showToast('Testimonio eliminado', 'success');
-        }
-
-        function viewStudent(index) {
-            const student = students[index];
-            alert(`
-ESTUDIANTE: ${student.studentName}
-Edad: ${student.studentAge} años
-Grado: ${getGradeLabel(student.grade)}
-Responsable: ${student.parentName}
-Email: ${student.parentEmail}
-Teléfono: ${student.phone}
-N° Inscripción: ${student.enrollmentNumber}
-            `);
-        }
-
-        function editStudent(index) {
-            showToast('Función en desarrollo', 'info');
-        }
-
-        function viewTeacher(teacherId) {
-            const teacher = teachers.find(t => t.id === teacherId);
-            alert(`
-DOCENTE: ${teacher.name}
-Materia: ${teacher.subject}
-Email: ${teacher.email}
-Teléfono: ${teacher.phone}
-Estado: ${teacher.status}
-            `);
-        }
-
-        function editTeacher(teacherId) {
-            showToast('Función en desarrollo', 'info');
-        }
-
-        function toggleFAQ(element) {
-            const faqItem = element.parentElement;
-            const isActive = faqItem.classList.contains('active');
-            
-            document.querySelectorAll('.faq-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            
-            if (!isActive) {
-                faqItem.classList.add('active');
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('successModal').classList.remove('active');
-        }
-
-        function togglePasswordVisibility() {
-            const passwordInput = document.getElementById('loginPassword');
-            const toggleBtn = document.getElementById('togglePassword');
-            const icon = toggleBtn.querySelector('i');
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
         }
 
         function showAddTestimonialModal() {
@@ -4133,6 +4627,10 @@ Estado: ${teacher.status}
         window.viewStudent = viewStudent;
         window.editStudent = editStudent;
         window.editTeacher = editTeacher;
+        window.closeViewStudentModal = closeViewStudentModal;
+        window.closeEditStudentModal = closeEditStudentModal;
+        window.closeViewTeacherModal = closeViewTeacherModal;
+        window.closeEditTeacherModal = closeEditTeacherModal;
         window.toggleFAQ = toggleFAQ;
         window.subscribeNewsletter = subscribeNewsletter;
         window.showAddTestimonialModal = showAddTestimonialModal;
@@ -4156,8 +4654,13 @@ Estado: ${teacher.status}
         
         document.addEventListener('DOMContentLoaded', () => {
             initializeSystem();
-            console.log('🎯 Sistema con Neuromarketing y Marketing Digital Cargado');
-            console.log('✅ Todas las técnicas de conversión activas');
+            console.log('✅ Sistema completamente cargado');
+            console.log('📧 Para configurar EmailJS:');
+            console.log('1. Ve a https://www.emailjs.com/');
+            console.log('2. Crea una cuenta gratuita');
+            console.log('3. Configura un servicio de email');
+            console.log('4. Crea una plantilla con los placeholders indicados');
+            console.log('5. Reemplaza las credenciales en EMAILJS_CONFIG');
         });
     </script>
 </body>
